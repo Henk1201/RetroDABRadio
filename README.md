@@ -10,7 +10,7 @@ Welcome! This project aims to make satellite DAB/DAB+ reception accessible on En
 - [Universal IPK installer](https://github.com/Henk1201/RetroDABRadio/releases/download/v2.5.4-test/enigma2-plugin-extensions-retrodabradio_2.5.4-r0_all.ipk)
 - [Plugin source ZIP](https://github.com/Henk1201/RetroDABRadio/releases/download/v2.5.4-test/RetroDABRadio-2.5.4-source.zip) — includes Python files, DAB frequency lists, translations and original notices.
 
-Use the named plugin source ZIP rather than GitHub's automatically generated source archive, which currently contains the repository documentation only.
+The unpacked 2.5.4 plugin source is now in [RetroDABRadio/](RetroDABRadio/) on `main`. For OpenPLi/OpenEmbedded see [the BitBake recipe](enigma2-plugin-extensions-retrodabradio_git.bb) and [build notes](BUILDING.md). The old `v2.5.4-test` tag remains unchanged; source builds should use `main` or pin a reviewed source commit.
 
 ## Help us improve
 
