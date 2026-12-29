@@ -37,7 +37,7 @@ from enigma import eDVBDB, eDVBVolumecontrol, ePicLoad, eServiceReference, eTime
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 FIFO = "/tmp/vhretrodab_dab_audio"
-ELENCHI = os.path.join(QUI, "elenchi")                   # elenchi radio (un JSON per transponder)
+from ..storage import DATA_DIR, ELENCHI, FREQUENZE, initialize
 SLIDES = "/tmp/vhretrodab_slides"                           # immagini dello slideshow (in RAM, si cancellano)
 import sys as _sys
 if QUI not in _sys.path:
@@ -75,7 +75,6 @@ def trova_elenco(cartella_elenchi, sat, freq, pol):
     return (migliore[1], migliore[2]) if migliore else None
 
 
-FREQUENZE = os.path.join(QUI, "frequenze.cache")           # frequenze per la sintonia dal plugin (canali_dab.prepara_frequenze)
 
 
 def prepara_frequenze(forza=False):
@@ -84,7 +83,8 @@ def prepara_frequenze(forza=False):
     try:
         fatto = os.path.getmtime(FREQUENZE)
         sorgenti = max(os.path.getmtime(n) for n in (os.path.join(QUI, "transponder_dab.txt"),
-                       os.path.join(QUI, "radio_ip.txt"), online_lists.CACHE, manual_tuning.PATH) if os.path.exists(n))
+                       os.path.join(QUI, "radio_ip.txt"), os.path.join(QUI, "canali_dab.py"),
+                       online_lists.CACHE, manual_tuning.PATH) if os.path.exists(n))
         if not forza and fatto >= sorgenti:
             return
     except (OSError, ValueError):
@@ -265,7 +265,7 @@ def stesso_transponder(a, b):
 # Bouquet "DAB+ Radio": zapping su una radio della lista canali normale = il plugin si apre e la fa sentire
 # ----------------------------------------------------------------------------
 
-MAPPA_RADIO = os.path.join(QUI, "bouquet_radio.map")      # canale -> radio (scritta da canali_dab.bouquet_radio)
+MAPPA_RADIO = os.path.join(DATA_DIR, "bouquet_radio.map")      # canale -> radio (scritta da canali_dab.bouquet_radio)
 FINESTRA_RADIO = False                                     # finestra a schermo intero (nome, immagine, testo) nell'ascolto dalla lista canali
 _zap = {"session": None, "timer": None, "sref": None, "giri": 0, "ignora": 0.0, "aperto": False, "sfondo": None,
         "mappa": {}, "mtime": None}
@@ -925,15 +925,7 @@ class PantaSatDAB(Screen):
             log("frequenze non preparate: %s" % ex)
 
     def carica(self):
-        try:
-            os.makedirs(ELENCHI, exist_ok=True)
-            for fj in glob.glob(os.path.join(QUI, "*.json")):     # JSON vecchi nella cartella del plugin
-                dest = os.path.join(ELENCHI, os.path.basename(fj))
-                if not os.path.exists(dest):
-                    shutil.move(fj, dest)
-                    log("elenco spostato in %s" % dest)
-        except OSError as ex:
-            log("cartella elenchi: %s" % ex)
+        initialize()
         self.tp = {}
         self.albero = {}                                  # sat -> [(file_json, ensemble)]
         for fj in sorted(glob.glob(os.path.join(ELENCHI, "*.json"))):
@@ -944,11 +936,7 @@ class PantaSatDAB(Screen):
                 log("JSON non leggibile %s: %s" % (fj, e))
                 continue
             if not isinstance(d, dict) or "transponder" not in d:
-                log("non e' un elenco radio, tolto da elenchi: %s" % fj)   # es. frequenze.json spostato per sbaglio
-                try:
-                    os.remove(fj)
-                except OSError:
-                    pass
+                log("Non-station JSON ignored (not deleted): %s" % fj)
                 continue
             self.tp[fj] = d
             sat = str(d.get("transponder", {}).get("sat", "?"))
