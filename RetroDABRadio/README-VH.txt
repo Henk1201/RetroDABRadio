@@ -1,4 +1,4 @@
-van HUNEN DAB Radio 2.5.4-r0 Universal — TESTVERSIE
+van HUNEN DAB Radio 2.5.5-r0 Universal — TESTVERSIE
 =========================================
 Gebaseerd op RetroDABRadio 1.3; ontwerp/model 2 standaard.
 De oorspronkelijke radiofoto, model 1 en zwarte schermfunctie zijn behouden.
@@ -59,7 +59,7 @@ integratie, audio-routing en portable scanbediening.
 1.9: automatische online DAB-frequenties bij openen van de app.
 Bron: https://raw.githubusercontent.com/openatv/enigma2/master/data/dab.xml
 HTTPS, maximaal 1 MiB, formaat en tunerparameters gecontroleerd. Cache:
- /etc/enigma2/vhretrodab-online/dab.xml
+ /etc/enigma2/RetroDABRadio/dab.xml
 OpenPLi: actuele transponderparameters plus lokale/MPE-frequenties; nieuwe
 frequenties kunnen daarna via de tuner gescand worden. Bestaande radio-JSON's
 blijven behouden. Wanneer al afgestemd wordt, wordt de update bij de volgende
@@ -77,7 +77,7 @@ aanwezig; de van HUNen tuner- en audioaanpassingen zijn behouden.
   polarisatie H/V/L/R, DVB-S/S2, QPSK/8PSK, FEC, MIS stream-ID, PLS-code/mode,
   PID 0 = automatisch, andere waarde = decimaal.
   Eigen transponders worden bewaard in
-  /etc/enigma2/vhretrodab-online/manual-transponders.json.
+  /etc/enigma2/RetroDABRadio/manual-transponders.json.
   Behoud gewone DVB-services; eigen scan-service aangemaakt, lamedb-back-up.
   Als het image actieve demux-ID aanbiedt wordt deze gebruikt; anders demux0.
   Softwarematige tests: parametercontrole, bewaren en laden, MIS stream-ID 0,
@@ -163,7 +163,7 @@ aanwezig; de van HUNen tuner- en audioaanpassingen zijn behouden.
   Standaard volgt de interface de Enigma2-taal (cs_CZ = Tsjechisch, pl_PL = Pools).
   Via pluginbrowser > van HUNEN DAB Radio - Taal / Language kan de taal
   handmatig worden ingesteld; open DAB Radio daarna opnieuw. De keuze wordt
-  bewaard in /etc/enigma2/vhretrodab-online/language. Bij andere systeemtaal
+  bewaard in /etc/enigma2/RetroDABRadio/language. Bij andere systeemtaal
   wordt Engels gebruikt. De eigen bediening, scanner, satellietlabels en
   gebruikelijke statusmeldingen worden vertaald; zender- en pakketnamen,
   systeemdialogen van OpenATV/OpenPLi en onbewerkte technische logs blijven
@@ -197,7 +197,7 @@ OpenPLi: GREEN > Scan all scans known frequencies on configured satellites seque
   at engine startup, never lower it; effective until reboot.
 - DAB error counters in /tmp/vhretrodab_engine.log.
 - A single main menu entry. Language is stored in
-  /etc/enigma2/vhretrodab-online/language. Change via blue menu (portable)
+  /etc/enigma2/RetroDABRadio/language. Change via blue menu (portable)
   or green menu (native); reopen the radio screen once to refresh labels.
 - Portable album artwork displayed when matching artist and title are
   available from DL Plus or DLS. Online metadata/JPEG lookup (iTunes);
@@ -223,3 +223,17 @@ OpenPLi: GREEN > Scan all scans known frequencies on configured satellites seque
 - OpenPLi screen startup: use bound methods for album and manual scanner timers.
 - Queue startup error notifications; avoid a second modal dialog failure.
 - No changes to audio, package dependencies, tuning or station data.
+
+
+2.5.5 (29-12-2026)
+- User data belongs in /etc/enigma2/RetroDABRadio/: scanned station JSONs
+  (elenchi/), language, manual tuning, online XML and ownership marker,
+  bouquet preferences and station-ID map. Existing Enigma2 bouquets remain
+  in their standard /etc/enigma2 location.
+- First start seeds the read-only packaged defaults only on a fresh install.
+  A one-time pre-install migration captures older package-owned JSONs before
+  opkg can replace them. The first run imports old settings without replacing
+  newer data. No post-install restore into the program directory.
+- Derived tuning cache is rebuilt under /tmp; audio logs and slides remain
+  temporary. Save the complete /etc/enigma2/RetroDABRadio directory in backups.
+- Previous audio and tuner implementation unchanged; receiver test required.
