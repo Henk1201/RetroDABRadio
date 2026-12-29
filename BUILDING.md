@@ -1,6 +1,6 @@
 # Building RetroDABRadio
 
-The `RetroDABRadio/` directory is the unpacked source tree of the 2.5.5 test candidate. The IPK and source ZIP in Releases are conveniences, not build inputs.
+The `RetroDABRadio/` directory is the unpacked source tree of the 2.5.6 test candidate. The IPK and source ZIP in Releases are conveniences, not build inputs.
 
 ## OpenPLi / OpenEmbedded
 
@@ -20,7 +20,14 @@ The source is AI-assisted; actual tuner, decoder, audio and image compatibility 
 ## Build and test the standalone IPK
 
 Run `python3 -m unittest discover -s tests -v` from the repository root.
+Install GNU gettext (for `msgfmt`), Python 3, tar and ar on the build host.
 Run `python3 packaging/build_ipk.py` to build the universal IPK from this source.
+The OpenPLi recipe uses `gettext-native` and runs `msgfmt --check` for each PO.
+For this singular-only catalog set, an offline alternative for the standalone
+build is CPython's official `Tools/i18n/msgfmt.py`:
+`python3 packaging/build_ipk.py --python-msgfmt /path/to/msgfmt.py`.
+This alternative does not perform GNU's full `--check` validation; use GNU
+gettext for normal builds and future plural translations.
 No mutable configuration files are included in the package manifest.
 
 The one-time preinst migration is needed only for upgrades from packages
@@ -28,3 +35,29 @@ that wrote lists within the package directory. The same migration is used in
 the BitBake recipe. A fresh installation seeds the default lists at first
 open, not during the build. Back up the entire /etc/enigma2/RetroDABRadio
 directory. Do not copy data back into the plugin directory.
+
+## Community translations
+
+The `po/RetroDABRadio.pot` template and `po/<language>.po` files are standard
+UTF-8 gettext source catalogs. Update your language in Poedit, Lokalize or any
+PO editor, keeping format placeholders (such as %s and %d) and line breaks.
+Submit the PO file in a pull request. Never edit the generated MO files.
+The existing source messages (some Dutch, some English) are deliberately
+preserved to avoid invalidating translations. Obsolete translations are kept
+as PO comments. The Czech locale is `cs`, not `cz`.
+
+Refresh the template when source messages change (GNU gettext):
+
+```sh
+find RetroDABRadio -name '*.py' -print | sort | xargs xgettext \
+  --language=Python --from-code=UTF-8 --keyword=tr --keyword=N_ \
+  --package-name=RetroDABRadio --package-version=2.5.6 \
+  --output=po/RetroDABRadio.pot
+for f in po/*.po; do msgmerge --update --backup=none "$f" po/RetroDABRadio.pot; done
+```
+
+Compile and check the catalogs with `python3 po/build.py /tmp/retrodab-locale`.
+The plugin loads the `RetroDABRadio` gettext domain locally, not the global
+Enigma2 domain. The manual language override stays in
+`/etc/enigma2/RetroDABRadio/language`. Station data JSON is not a translation
+catalog and remains unchanged. The packaged catalogs are read-only resources.

@@ -1,5 +1,5 @@
 """Rebuild the universal IPK from the checked-out source."""
-import os
+import argparse
 from pathlib import Path
 import shutil
 import subprocess
@@ -7,9 +7,14 @@ import sys
 import tempfile
 
 repo = Path(__file__).resolve().parents[1]
-output = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else repo
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("output", nargs="?", type=Path, default=repo)
+parser.add_argument("--python-msgfmt", type=Path,
+                    help="optional CPython Tools/i18n/msgfmt.py (singular entries only)")
+args = parser.parse_args()
+output = args.output.resolve()
 output.mkdir(parents=True, exist_ok=True)
-name = "enigma2-plugin-extensions-retrodabradio_2.5.5-r0_all.ipk"
+name = "enigma2-plugin-extensions-retrodabradio_2.5.6-r0_all.ipk"
 with tempfile.TemporaryDirectory() as tmp:
     stage = Path(tmp)
     data = stage / "data"
@@ -17,6 +22,10 @@ with tempfile.TemporaryDirectory() as tmp:
     plugin = data / "usr/lib/enigma2/python/Plugins/Extensions/RetroDABRadio"
     shutil.copytree(repo / "RetroDABRadio", plugin,
                     ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".gitkeep"))
+    command = [sys.executable, str(repo / "po/build.py"), str(plugin / "locale")]
+    if args.python_msgfmt:
+        command += ["--python-msgfmt", str(args.python_msgfmt.resolve())]
+    subprocess.run(command, check=True)
     control.mkdir()
     shutil.copy2(repo / "packaging/preinst", control / "preinst")
     (control / "preinst").chmod(0o755)

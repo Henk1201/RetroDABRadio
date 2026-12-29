@@ -4,13 +4,13 @@ Sources: KingOfSat DAB over DVB 5W; the existing per-stream scan lists.
 No fabricated services: the existing scan engine reads actual ensemble data.
 """
 from .manual_tuning import definition
-from ..i18n import tr
+from ..i18n import tr, N_
 
 _ROWS = (
-    ("Frankrijk – Métropolitain 1 + 2", 11460800, "H", 5780, "QPSK", "3/4", -1, 0, 301),
-    ("Italië – RAI DAB+", 12564000, "V", 35294, "8PSK", "2/3", 11, 131070, 1000),
-    ("Italië – RAI DAB+ Test", 12564000, "V", 35294, "8PSK", "2/3", 12, 131070, 1001),
-    ("Italië – MEDIADAB", 12564000, "V", 35294, "8PSK", "2/3", 21, 131070, 1002),
+    (N_("Frankrijk – Métropolitain 1 + 2"), 11460800, "H", 5780, "QPSK", "3/4", -1, 0, 301),
+    (N_("Italië – RAI DAB+"), 12564000, "V", 35294, "8PSK", "2/3", 11, 131070, 1000),
+    (N_("Italië – RAI DAB+ Test"), 12564000, "V", 35294, "8PSK", "2/3", 12, 131070, 1001),
+    (N_("Italië – MEDIADAB"), 12564000, "V", 35294, "8PSK", "2/3", 21, 131070, 1002),
 )
 
 def presets():

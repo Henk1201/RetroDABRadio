@@ -123,7 +123,7 @@ def native_update(data, date):
 def fetch(native=False):
     with LOCK:
         try:
-            req = Request(URL, headers={"User-Agent": "vanHUNEN-RetroDABRadio/2.5.5"})
+            req = Request(URL, headers={"User-Agent": "vanHUNEN-RetroDABRadio/2.5.6"})
             with urlopen(req, timeout=8) as response:
                 data = response.read(LIMIT + 1)
             date, rows = parse(data)

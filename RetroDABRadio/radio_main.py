@@ -382,7 +382,7 @@ class RetroDABRadio(Screen):
             self.scanner_open=False
             self.resetIdle()
             from Screens.MessageBox import MessageBox
-            self.session.open(MessageBox, tr("DAB-scanner kon niet starten:\\n%s") % error,
+            self.session.open(MessageBox, tr("DAB-scanner kon niet starten:\n%s") % error,
                 MessageBox.TYPE_ERROR)
 
     def scanFinished(self, *args):

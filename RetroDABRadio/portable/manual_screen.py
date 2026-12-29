@@ -34,7 +34,7 @@ class ManualDABScan(Screen, ConfigListScreen):
         self.pol=ConfigSelection(choices=[(p,p) for p in ("H","V","L","R")],default=preset.get("pol_txt","V"))
         self.system=ConfigSelection(choices=[("S","DVB-S"),("S2","DVB-S2")],default="S2" if preset.get("s2",False) else "S")
         self.mod=ConfigSelection(choices=[("QPSK","QPSK"),("8PSK","8PSK")],default="8PSK" if preset.get("mod")==2 else "QPSK")
-        self.fec=ConfigSelection(choices=[(k,tr(k)) for k in FEC],default=next((k for k,v in FEC.items() if v==preset.get("fec",0)),"Auto"))
+        self.fec=ConfigSelection(choices=[(k,tr("Auto") if k == "Auto" else k) for k in FEC],default=next((k for k,v in FEC.items() if v==preset.get("fec",0)),"Auto"))
         self.mis=ConfigSelection(choices=[("no",tr("Nee")),("yes",tr("Ja"))],default="yes" if preset.get("isi",-1)>=0 else "no")
         self.isi=ConfigInteger(default=max(0,preset.get("isi",-1)),limits=(0,255))
         self.plsmode=ConfigSelection(choices=[("gold","Gold"),("root","Root"),("combo","Combo")],default={0:"root",1:"gold",2:"combo"}.get(preset.get("pls",(0,1))[1],"gold"))
