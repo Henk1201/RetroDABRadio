@@ -9,7 +9,8 @@ import xml.etree.ElementTree as ET
 from urllib.request import Request, urlopen
 
 URL = "https://raw.githubusercontent.com/openatv/enigma2/master/data/dab.xml"
-DIRECTORY = "/etc/enigma2/vhretrodab-online"
+from .storage import DATA_DIR
+DIRECTORY = DATA_DIR
 CACHE = os.path.join(DIRECTORY, "dab.xml")
 NATIVE = "/etc/enigma2/dab.xml"
 PACKAGED = "/usr/share/enigma2/dab.xml"
@@ -122,7 +123,7 @@ def native_update(data, date):
 def fetch(native=False):
     with LOCK:
         try:
-            req = Request(URL, headers={"User-Agent": "vanHUNEN-RetroDABRadio/1.9"})
+            req = Request(URL, headers={"User-Agent": "vanHUNEN-RetroDABRadio/2.5.5"})
             with urlopen(req, timeout=8) as response:
                 data = response.read(LIMIT + 1)
             date, rows = parse(data)

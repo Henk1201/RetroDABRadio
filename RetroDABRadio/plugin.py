@@ -18,6 +18,8 @@ def show_error(session, error):
 
 def main(session, **kwargs):
     try:
+        from .storage import initialize
+        initialize()
         from .radio_main import main as open_radio
         open_radio(session, **kwargs)
     except Exception as error:
@@ -25,6 +27,8 @@ def main(session, **kwargs):
 
 def choose_language(session, **kwargs):
     try:
+        from .storage import initialize
+        initialize()
         from .i18n import language_menu
         language_menu(session, lambda: main(session))
     except Exception as error:

@@ -25,10 +25,10 @@ def publish(etc="/etc/enigma2", cartella=db.QUI, positions=None):
     """
     targets = [os.path.join(etc, x) for x in
                ("lamedb", "lamedb5", "bouquets.radio", FILENAME)]
-    targets.append(os.path.join(cartella, db.MAPPA_RADIO))
+    targets.append(os.path.join(db.data_for(cartella), db.MAPPA_RADIO))
     targets.extend(os.path.join(etc,name) for name in bouquet_tree.owned(etc))
     import glob
-    targets.extend(glob.glob(os.path.join(cartella,"elenchi","*.json")))
+    targets.extend(glob.glob(os.path.join(db.data_for(cartella),"elenchi","*.json")))
     with tempfile.TemporaryDirectory(prefix="vh-dab-bouquet-") as backup:
         saved = {}
         for i, name in enumerate(targets):

@@ -11,7 +11,8 @@ LANGUAGES = (
     ("cs", "Čeština"), ("pl", "Polski"),
 )
 SUPPORTED = frozenset(code for code, _ in LANGUAGES)
-SETTINGS = "/etc/enigma2/vhretrodab-online/language"
+from .storage import DATA_DIR
+SETTINGS = os.path.join(DATA_DIR, "language")
 LOCALE = os.path.join(os.path.dirname(__file__), "locale")
 
 def normalize(value):

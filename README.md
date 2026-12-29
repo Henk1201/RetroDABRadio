@@ -4,13 +4,25 @@
 
 Welcome! This project aims to make satellite DAB/DAB+ reception accessible on Enigma2 receivers, including OpenPLi and OpenATV. Everyone can help, including listeners without programming experience.
 
-## Downloads — version 2.5.4 (test)
+## Version 2.5.5 (test candidate)
+
+User data is now stored in `/etc/enigma2/RetroDABRadio/`. Scan lists,
+manual transponders, language choices, online lists and bouquet preferences
+survive software updates. The packaged lists in `portable/defaults/elenchi/`
+are read-only seed data for a fresh installation. The tuning cache is
+temporary. One-time migration handles pre-2.5.5 installs; the old post-install
+restore script is gone. Keep the complete data directory in settings backups.
+
+This candidate needs testing on OpenPLi and OpenATV before publishing. The
+previous public release links below remain valid.
+
+## Downloads — previous version 2.5.4 (test)
 
 - [Release and installation instructions](https://github.com/Henk1201/RetroDABRadio/releases/tag/v2.5.4-test)
 - [Universal IPK installer](https://github.com/Henk1201/RetroDABRadio/releases/download/v2.5.4-test/enigma2-plugin-extensions-retrodabradio_2.5.4-r0_all.ipk)
 - [Plugin source ZIP](https://github.com/Henk1201/RetroDABRadio/releases/download/v2.5.4-test/RetroDABRadio-2.5.4-source.zip) — includes Python files, DAB frequency lists, translations and original notices.
 
-The unpacked 2.5.4 plugin source is now in [RetroDABRadio/](RetroDABRadio/) on `main`. For OpenPLi/OpenEmbedded see [the BitBake recipe](enigma2-plugin-extensions-retrodabradio_git.bb) and [build notes](BUILDING.md). The old `v2.5.4-test` tag remains unchanged; source builds should use `main` or pin a reviewed source commit.
+The updated plugin source is in [RetroDABRadio/](RetroDABRadio/) on `main`. For OpenPLi/OpenEmbedded see [the BitBake recipe](enigma2-plugin-extensions-retrodabradio_git.bb) and [build notes](BUILDING.md). The old `v2.5.4-test` tag remains unchanged; source builds should use `main` or pin a reviewed source commit.
 
 ## Help us improve
 

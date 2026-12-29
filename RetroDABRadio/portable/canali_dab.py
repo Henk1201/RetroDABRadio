@@ -23,6 +23,26 @@ import sys
 import time
 
 QUI = os.path.dirname(os.path.abspath(__file__))
+try:
+    from .. import storage
+except ImportError:  # standalone command-line tool
+    sys.path.insert(0, os.path.dirname(QUI))
+    import storage
+
+
+def data_for(cartella):
+    """Default: user data outside code. Explicit test directories stay isolated."""
+    if os.path.abspath(cartella) == QUI:
+        storage.initialize()
+        return storage.DATA_DIR
+    return cartella
+
+
+def cache_for(cartella):
+    if os.path.abspath(cartella) == QUI:
+        return storage.FREQUENZE
+    return os.path.join(cartella, "frequenze.cache")
+
 SID = 0x0DAC
 ONID_NOSTRO = "0dac"
 PROVIDER = "van HUNEN DAB"
@@ -34,6 +54,11 @@ BOUQUET_RADIO = "userbouquet.vhretrodab_radio.tv"
 MAPPA_RADIO = "bouquet_radio.map"                         # canale -> radio, letto dal plugin allo zapping
 SID_RADIO = 0xE000                                        # primo SID dei canali radio su ogni transponder
 IMPOSTAZIONI = "impostazioni.txt"                         # lista=tv | lista=radio: dove va il bouquet DAB+
+
+
+def read_text(path, newline=None):
+    with open(path, "r", encoding="utf-8", errors="replace", newline=newline) as stream:
+        return stream.read()
 
 
 def provider_is(line, provider):
@@ -51,7 +76,7 @@ def lista_canali(cartella=QUI):
     """'tv' (predefinita) o 'radio': in quale lista di Enigma2 va il bouquet DAB+.
     Lista Radio per le immagini che con i canali TV senza video danno errore ("nessuna traccia video nella PMT")."""
     try:
-        with open(os.path.join(cartella, IMPOSTAZIONI), "r", encoding="utf-8") as f:
+        with open(os.path.join(data_for(cartella), IMPOSTAZIONI), "r", encoding="utf-8") as f:
             for r in f:
                 if r.strip().lower().startswith("lista="):
                     return "radio" if r.split("=", 1)[1].strip().lower() == "radio" else "tv"
@@ -61,7 +86,7 @@ def lista_canali(cartella=QUI):
 
 
 def imposta_lista(valore, cartella=QUI):
-    with open(os.path.join(cartella, IMPOSTAZIONI), "w", encoding="utf-8") as f:
+    with open(os.path.join(data_for(cartella), IMPOSTAZIONI), "w", encoding="utf-8") as f:
         f.write("# PantaSat DAB: bouquet DAB+ nella lista TV o Radio di Enigma2 / DAB+ bouquet in the TV or Radio list\n"
                 "lista=%s\n" % ("radio" if valore == "radio" else "tv"))
 
@@ -178,7 +203,7 @@ def bouquet_radio(etc="/etc/enigma2", cartella=QUI, scrivi=True, lista=None, pos
     f5, f4 = os.path.join(etc, "lamedb5"), os.path.join(etc, "lamedb")
     tipo = 2 if (lista or lista_canali(cartella)) == "radio" else 1   # 1 = canale TV, 2 = canale radio
     esito, letti, saltati = [], [], 0
-    for fj in sorted(glob.glob(os.path.join(cartella, "elenchi", "*.json"))):
+    for fj in sorted(glob.glob(os.path.join(data_for(cartella), "elenchi", "*.json"))):
         try:
             with open(fj, "r", encoding="utf-8") as f:
                 dati = json.load(f)
@@ -204,8 +229,8 @@ def bouquet_radio(etc="/etc/enigma2", cartella=QUI, scrivi=True, lista=None, pos
     per_elenco = []                                       # per aggiorna_bouquet: radio di ogni elenco, per ensemble
 
     # ---- SID gia' usati dagli altri canali (non si toccano) e pulizia dei canali radio vecchi
-    l5 = open(f5, "r", encoding="utf-8", errors="replace").read().split("\n") if os.path.exists(f5) else []
-    l4 = open(f4, "r", encoding="utf-8", errors="replace").read().split("\n") if os.path.exists(f4) else []
+    l5 = read_text(f5).split("\n") if os.path.exists(f5) else []
+    l4 = read_text(f4).split("\n") if os.path.exists(f4) else []
     occupati, tenute = {}, []                             # (ns, tsid, onid) -> SID usati
     for r in l5:
         if r.startswith("s:"):
@@ -238,7 +263,7 @@ def bouquet_radio(etc="/etc/enigma2", cartella=QUI, scrivi=True, lista=None, pos
     # redirect a previously copied favorite to another station.
     old_ids, reserved = {}, {}
     try:
-        old_map = json.load(open(os.path.join(cartella, MAPPA_RADIO), encoding="utf-8"))
+        old_map = json.loads(read_text(os.path.join(data_for(cartella), MAPPA_RADIO)))
         for ref, station in old_map.items():
             c = ref.split(":")
             tp = (int(c[6], 16), int(c[4], 16), int(c[5], 16))
@@ -337,7 +362,7 @@ def bouquet_radio(etc="/etc/enigma2", cartella=QUI, scrivi=True, lista=None, pos
         _metti_in_bouquets_tv(etc, BOUQUET_RADIO)
 
     # ---- mappa canale -> radio per il plugin
-    pm = os.path.join(cartella, MAPPA_RADIO)
+    pm = os.path.join(data_for(cartella), MAPPA_RADIO)
     with open(pm + ".tmp", "w", encoding="utf-8") as f:
         json.dump(mappa, f, ensure_ascii=False, indent=1)
     os.replace(pm + ".tmp", pm)
@@ -355,14 +380,14 @@ def togli_bouquet_radio(etc="/etc/enigma2", cartella=QUI):
             shutil.copy2(f, f + ".BAK_vhretrodab")
     tolti = 0
     if os.path.exists(f5):
-        l5 = open(f5, "r", encoding="utf-8", errors="replace").read().split("\n")
+        l5 = read_text(f5).split("\n")
         tenute = [r for r in l5 if not (r.startswith("s:") and provider_is(r, PROVIDER_RADIO))]
         tolti = len(l5) - len(tenute)
         with open(f5 + ".tmp", "w", encoding="utf-8", newline="\n") as f:
             f.write("\n".join(tenute))
         os.replace(f5 + ".tmp", f5)
     if os.path.exists(f4):
-        l4 = open(f4, "r", encoding="utf-8", errors="replace").read().split("\n")
+        l4 = read_text(f4).split("\n")
         out, i, sezione, n4 = [], 0, None, 0
         while i < len(l4):
             r = l4[i]
@@ -381,10 +406,10 @@ def togli_bouquet_radio(etc="/etc/enigma2", cartella=QUI):
             f.write("\n".join(out))
         os.replace(f4 + ".tmp", f4)
     if os.path.exists(btv):
-        righe = open(btv, "r", encoding="utf-8", errors="replace", newline="").read().splitlines(True)
+        righe = read_text(btv, newline="").splitlines(True)
         with open(btv, "w", encoding="utf-8", newline="") as f:
             f.write("".join(r for r in righe if BOUQUET_RADIO not in r))
-    for f in (os.path.join(etc, BOUQUET_RADIO), os.path.join(cartella, MAPPA_RADIO)):
+    for f in (os.path.join(etc, BOUQUET_RADIO), os.path.join(data_for(cartella), MAPPA_RADIO)):
         try:
             os.remove(f)
         except OSError:
@@ -399,8 +424,8 @@ def inietta(etc="/etc/enigma2", cartella=QUI, scrivi=True, extra=None):
         try:
             from ..online_lists import merge
         except ImportError:
-            sys.path.insert(0, os.path.dirname(QUI))
-            from online_lists import merge
+            sys.path.insert(0, os.path.dirname(os.path.dirname(QUI)))
+            from RetroDABRadio.online_lists import merge
         righe = merge(righe)
         try:
             from .manual_tuning import load as load_manual, merge as merge_manual
@@ -424,7 +449,7 @@ def inietta(etc="/etc/enigma2", cartella=QUI, scrivi=True, extra=None):
             shutil.copy2(f, f + ".BAK_vhretrodab")
 
     # ---- lamedb5: transponder esistenti (non nostri) e pulizia dei segnaposto vecchi
-    l5 = open(f5, "r", encoding="utf-8", errors="replace").read().split("\n") if os.path.exists(f5) else []
+    l5 = read_text(f5).split("\n") if os.path.exists(f5) else []
     esistenti = []                                        # (khz, pol, orb, isi, (ns, tsid, onid))
     tenute = []
     for r in l5:
@@ -443,7 +468,7 @@ def inietta(etc="/etc/enigma2", cartella=QUI, scrivi=True, extra=None):
         tenute.append(r)
 
     if not l5 and os.path.exists(f4):
-        lines = open(f4, "r", encoding="utf-8", errors="replace").read().splitlines()
+        lines = read_text(f4).splitlines()
         section = None
         for i,r in enumerate(lines):
             if r in ("transponders","services"): section=r
@@ -495,7 +520,7 @@ def inietta(etc="/etc/enigma2", cartella=QUI, scrivi=True, extra=None):
 
     # ---- lamedb v4: stessa cosa (blocchi di 3 righe)
     if os.path.exists(f4):
-        l4 = open(f4, "r", encoding="utf-8", errors="replace").read().split("\n")
+        l4 = read_text(f4).split("\n")
         out, i, sezione = [], 0, None
         while i < len(l4):
             r = l4[i]
@@ -529,7 +554,7 @@ def inietta(etc="/etc/enigma2", cartella=QUI, scrivi=True, extra=None):
 
     # ---- elenchi JSON senza canale collegato (o col segnaposto vecchio): si collega il segnaposto
     collegati = 0
-    for fj in glob.glob(os.path.join(cartella, "elenchi", "*.json")):
+    for fj in glob.glob(os.path.join(data_for(cartella), "elenchi", "*.json")):
         try:
             with open(fj, "r", encoding="utf-8") as f:
                 dati = json.load(f)
@@ -554,7 +579,7 @@ def _metti_in_bouquets_tv(etc, nome, ext="tv"):
     """Aggiunge il bouquet in fondo a bouquets.tv (o bouquets.radio) se non c'e' (si tengono gli a-capo del file)."""
     btv = os.path.join(etc, "bouquets." + ext)
     riga_b = '#SERVICE 1:7:%s:0:0:0:0:0:0:0:FROM BOUQUET "%s" ORDER BY bouquet' % ("2" if ext == "radio" else "1", nome)
-    testo = open(btv, "r", encoding="utf-8", errors="replace", newline="").read() if os.path.exists(btv) \
+    testo = read_text(btv, newline="") if os.path.exists(btv) \
         else ("#NAME User - Bouquets (Radio)\n" if ext == "radio" else "#NAME User - Bouquets (TV)\n")
     if ('"%s"' % nome) not in testo:
         acapo = "\r\n" if "\r\n" in testo else "\n"
@@ -566,7 +591,7 @@ def _togli_da_bouquets_tv(etc, nome, ext="tv"):
     """Toglie la riga del bouquet da bouquets.tv (o bouquets.radio) e il file del bouquet."""
     btv = os.path.join(etc, "bouquets." + ext)
     if os.path.exists(btv):
-        righe_b = open(btv, "r", encoding="utf-8", errors="replace", newline="").read().splitlines(True)
+        righe_b = read_text(btv, newline="").splitlines(True)
         nuove = [r for r in righe_b if ('"%s"' % nome) not in r]
         if len(nuove) != len(righe_b):
             with open(btv, "w", encoding="utf-8", newline="") as f:
@@ -585,7 +610,7 @@ def prepara_frequenze(etc="/etc/enigma2", cartella=QUI):
         return r
     lista = [{"sat": d["sat"], "khz": d["khz"], "pol": d["pol_txt"] + (("-IS%d" % d["isi"]) if d["isi"] >= 0 else ""),
               "nome": d["nome"], "sref": d["sref"]} for d in r["righe"]]
-    pf = os.path.join(cartella, "frequenze.cache")       # NON .json: il plugin sposta i *.json in elenchi/
+    pf = cache_for(cartella)
     with open(pf + ".tmp", "w", encoding="utf-8") as f:
         json.dump(lista, f, ensure_ascii=False, indent=1)
     os.replace(pf + ".tmp", pf)

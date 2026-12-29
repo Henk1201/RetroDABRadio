@@ -1,0 +1,43 @@
+#!/bin/sh
+set -e
+R="${IPKG_INSTROOT:-}"
+P="$R/usr/lib/enigma2/python/Plugins/Extensions/RetroDABRadio/portable"
+OLD="$R/usr/lib/enigma2/RetroDABRadio.disabled/portable"
+E="$R/etc/enigma2"
+U="$E/RetroDABRadio"
+
+# Only the transition from pre-2.5.5 needs assistance before opkg
+# replaces package-owned station JSONs. Later updates do nothing.
+[ ! -f "$U/storage-version" ] || exit 0
+copy_missing() {
+    [ -f "$1" ] || return 0
+    [ ! -e "$2" ] && [ ! -L "$2" ] || return 0
+    mkdir -p "${2%/*}"
+    T=$(mktemp "${2%/*}/.migrate-XXXXXX")
+    if ! cp -p "$1" "$T" || ! mv -f "$T" "$2"; then
+        rm -f "$T"
+        return 1
+    fi
+}
+S="$P"
+if [ ! -d "$P/elenchi" ] && [ -d "$OLD/elenchi" ]; then S="$OLD"; fi
+L="$S/elenchi"
+if [ ! -d "$L" ] && [ -d "$E/vhretrodab-upgrade-backup" ]; then L="$E/vhretrodab-upgrade-backup"; fi
+if [ -d "$L" ]; then
+    mkdir -p "$U/elenchi"
+    for f in "$L"/*.json; do
+        [ -f "$f" ] || continue
+        copy_missing "$f" "$U/elenchi/${f##*/}"
+    done
+    touch "$U/legacy-lists-present"
+fi
+for f in "$S"/[0-9]*[EW]_*.json; do
+    [ -f "$f" ] || continue
+    copy_missing "$f" "$U/elenchi/${f##*/}"
+    touch "$U/legacy-lists-present"
+done
+for name in impostazioni.txt bouquet_radio.map; do
+    copy_missing "$P/$name" "$U/$name"
+    copy_missing "$OLD/$name" "$U/$name"
+done
+exit 0

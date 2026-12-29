@@ -19,6 +19,9 @@ import threading
 import time
 
 QUI = os.path.dirname(os.path.abspath(__file__))
+# Invoked as a script by Enigma2, so make the parent module importable.
+sys.path.insert(0, os.path.dirname(QUI))
+from storage import ELENCHI, initialize
 VERSIONE_FORMATO = 1
 
 
@@ -50,7 +53,10 @@ for parte in [x for x in eti_spec.split(",") if x.strip()]:
     eti_modi[int(f[0])] = ":".join(f[1:]) or "ni"
 ponte = None
 con_dvbnet = not file_ts and not eti_spec and "--ponte" not in sys.argv
-nome_json = opzione("--out", os.path.join(QUI, "%s_%s%s.json" % (sat, freq, pol)))
+if "--out" not in sys.argv:
+    initialize()
+nome_json = opzione("--out", os.path.join(ELENCHI, "%s_%s%s.json" % (sat, freq, pol)))
+os.makedirs(os.path.dirname(os.path.abspath(nome_json)), exist_ok=True)
 
 if file_ts:
     cmd = [sys.executable, "-u", os.path.join(QUI, "dab_service.py"), "--file", file_ts, "--no-audio"]
