@@ -1,6 +1,6 @@
 # Building RetroDABRadio
 
-The `RetroDABRadio/` directory is the unpacked source tree of the 2.5.4 test package. The IPK and source ZIP in Releases are conveniences, not build inputs.
+The `RetroDABRadio/` directory is the unpacked source tree of the 2.5.5 test candidate. The IPK and source ZIP in Releases are conveniences, not build inputs.
 
 ## OpenPLi / OpenEmbedded
 
@@ -15,3 +15,16 @@ Original PantaSat notices remain in portable/README.txt and source headers. No p
 Submit changes as normal Git commits on a feature branch, then open a pull request. Keep changes small, provide a reception/receiver test report, and update the version and release notes for releases. Do not commit generated IPKs, Python bytecode, crash logs, personal settings or private channel lists. Release tags are immutable; the existing v2.5.4-test tag predates the source import.
 
 The source is AI-assisted; actual tuner, decoder, audio and image compatibility tests remain important.
+
+
+## Build and test the standalone IPK
+
+Run `python3 -m unittest discover -s tests -v` from the repository root.
+Run `python3 packaging/build_ipk.py` to build the universal IPK from this source.
+No mutable configuration files are included in the package manifest.
+
+The one-time preinst migration is needed only for upgrades from packages
+that wrote lists within the package directory. The same migration is used in
+the BitBake recipe. A fresh installation seeds the default lists at first
+open, not during the build. Back up the entire /etc/enigma2/RetroDABRadio
+directory. Do not copy data back into the plugin directory.
