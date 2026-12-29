@@ -1,4 +1,4 @@
-van HUNEN DAB Radio 2.5.5-r0 Universal — TESTVERSIE
+van HUNEN DAB Radio 2.5.6-r0 Universal — TESTVERSIE
 =========================================
 Gebaseerd op RetroDABRadio 1.3; ontwerp/model 2 standaard.
 De oorspronkelijke radiofoto, model 1 en zwarte schermfunctie zijn behouden.
@@ -237,3 +237,11 @@ OpenPLi: GREEN > Scan all scans known frequencies on configured satellites seque
 - Derived tuning cache is rebuilt under /tmp; audio logs and slides remain
   temporary. Save the complete /etc/enigma2/RetroDABRadio directory in backups.
 - Previous audio and tuner implementation unchanged; receiver test required.
+
+2.5.6 (29-12-2026) — OpenPLi gettext test candidate
+- Standard GNU gettext domain RetroDABRadio; eight editable po/*.po files
+  and po/RetroDABRadio.pot for community translators.
+- Only compiled locale/<language>/LC_MESSAGES/RetroDABRadio.mo catalogs
+  are installed. Automatic receiver language and manual choice unchanged.
+- The storage split from 2.5.5, tuner and audio handling are unchanged.
+- The updated recipe compiles PO files using gettext-native at build time.

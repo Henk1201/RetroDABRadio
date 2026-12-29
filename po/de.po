@@ -1,0 +1,774 @@
+# RetroDABRadio translations.
+# Existing translations migrated from 2.5.5.
+msgid ""
+msgstr ""
+"Project-Id-Version: RetroDABRadio 2.5.6\n"
+"Report-Msgid-Bugs-To: https://github.com/Henk1201/RetroDABRadio/issues\n"
+"POT-Creation-Date: 2026-12-29 12:00+0000\n"
+"PO-Revision-Date: 2026-12-29 12:00+0000\n"
+"Last-Translator: RetroDABRadio contributors\n"
+"Language-Team: de\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: RetroDABRadio/online_lists.py:150
+#, python-format
+msgid "%d online transponders (%s)"
+msgstr "%d Online-Transponder (%s)"
+
+#: RetroDABRadio/portable/plugin.py:983
+#, python-format
+msgid "%d satellites. OK = open, GREEN = scan"
+msgstr "%d Satelliten. OK = öffnen, GRÜN = suchen"
+
+#: RetroDABRadio/radio_main.py:322
+#, python-format
+msgid "%d zenders in dit bouquet\n%d totaal in %d DAB-bouquets"
+msgstr "%d Sender in diesem Bouquet\n%d insgesamt in %d DAB-Bouquets"
+
+#: RetroDABRadio/portable/radio.py:288
+#, python-format
+msgid "%d zenders in radiobouquet VanHUNENdab"
+msgstr "%d Sender im Radio-Bouquet VanHUNENdab"
+
+#: RetroDABRadio/portable/plugin.py:978
+#, python-format
+msgid "%s   (%d ensembles, %d radios"
+msgstr "%s   (%d Pakete, %d Sender"
+
+#: RetroDABRadio/portable/plugin.py:996
+#, python-format
+msgid "%s   - not scanned: OK = tune and scan"
+msgstr "%s   - OK = suchen"
+
+#: RetroDABRadio/portable/plugin.py:992
+#, python-format
+msgid "%s   [%s %s, %d radios]"
+msgstr "%s   [%s %s, %d Sender]"
+
+#: RetroDABRadio/portable/plugin.py:1154
+#, python-format
+msgid "%s is not in the lists any more: BLUE > Update DAB+ bouquet"
+msgstr "%s nicht mehr in der Liste: BLAU > DAB+-Bouquet aktualisieren"
+
+#: RetroDABRadio/portable/plugin.py:1002
+#, python-format
+msgid "%s: %d radios. OK = listen, EXIT = back"
+msgstr "%s: %d Sender. OK = hören, EXIT = zurück"
+
+#: RetroDABRadio/portable/plugin.py:997
+#, python-format
+msgid "%s: OK = open / tune and scan, EXIT = back"
+msgstr "%s: OK = öffnen / suchen, EXIT = zurück"
+
+#: RetroDABRadio/portable/plugin.py:980
+#, python-format
+msgid ", %d to scan"
+msgstr ", %d zu suchen"
+
+#: RetroDABRadio/portable/radio.py:438
+msgid "28,2° Oost – Britse DAB-pakketten"
+msgstr "28,2° Ost – britische DAB-Pakete"
+
+#: RetroDABRadio/portable/radio.py:505
+msgid "5° West is niet ingesteld in de tunerconfiguratie."
+msgstr "5° West ist nicht im Tuner konfiguriert."
+
+#: RetroDABRadio/portable/radio.py:437 RetroDABRadio/radio_main.py:338
+msgid "5° West – Franse en Italiaanse DAB-pakketten"
+msgstr "5° West – französische und italienische DAB-Pakete"
+
+#: RetroDABRadio/portable/radio.py:509
+msgid "5° West: kies het DAB-pakket"
+msgstr "5° West: DAB-Paket wählen"
+
+#: RetroDABRadio/portable/manual_screen.py:56
+msgid "Afstemmen en zoeken"
+msgstr "Abstimmen und suchen"
+
+#: RetroDABRadio/portable/radio.py:754
+msgid "Afstemmen geannuleerd."
+msgstr "Abstimmung abgebrochen."
+
+#: RetroDABRadio/portable/plugin.py:1095
+msgid "Afstemmen gestopt: opname actief."
+msgstr "Abstimmung gestoppt: Aufnahme aktiv."
+
+#: RetroDABRadio/portable/plugin.py:1066 RetroDABRadio/portable/radio.py:718
+#, python-format
+msgid "Afstemmen mislukt: %s"
+msgstr "Abstimmung fehlgeschlagen: %s"
+
+#: RetroDABRadio/portable/plugin.py:1106
+msgid "Afstemmen mislukt: geen juiste afstemservice of tunerlock."
+msgstr "Abstimmung fehlgeschlagen: kein gültiger Dienst oder Tuner-Lock."
+
+#: RetroDABRadio/portable/plugin.py:1076 RetroDABRadio/portable/radio.py:707
+#, python-format
+msgid "Afstemmen op %s ..."
+msgstr "Stimme auf %s ab..."
+
+#: RetroDABRadio/portable/radio.py:553
+#, python-format
+msgid "Alle %d bekende frequenties zoeken? Dit kan enkele minuten duren. EXIT stopt het zoeken."
+msgstr "Alle %d bekannten Frequenzen suchen? Dies kann einige Minuten dauern. EXIT beendet die Suche."
+
+#: RetroDABRadio/portable/radio.py:653
+msgid "Alle vier Britse DAB-pakketten zoeken"
+msgstr "Alle vier britischen DAB-Pakete suchen"
+
+#: RetroDABRadio/portable/radio.py:253
+msgid "Alleen VanHUNENdab en de eigen subbouquets verwijderen? De scans blijven bewaard."
+msgstr "Nur VanHUNENdab und seine Unterbouquets entfernen? Suchergebnisse bleiben erhalten."
+
+#: RetroDABRadio/portable/radio.py:435
+msgid "Alles zoeken (alle ingestelde satellieten)"
+msgstr "Alles suchen (alle konfigurierten Satelliten)"
+
+#: RetroDABRadio/portable/radio.py:615
+#, python-format
+msgid "Alles zoeken gestopt: %d/%d frequenties, %d met DAB."
+msgstr "Suche gestoppt: %d/%d Frequenzen, %d mit DAB."
+
+#: RetroDABRadio/portable/radio.py:619
+#, python-format
+msgid "Alles zoeken voltooid: %d/%d frequenties, %d met DAB."
+msgstr "Suche abgeschlossen: %d/%d Frequenzen, %d mit DAB."
+
+#: RetroDABRadio/portable/radio.py:584
+#, python-format
+msgid "Alles zoeken: %d/%d"
+msgstr "Alles suchen: %d/%d"
+
+#: RetroDABRadio/portable/manual_screen.py:47
+msgid "Andere positie (bijv. 192 = 19,2°)"
+msgstr "Andere Position (z. B. 192 = 19,2°)"
+
+#: RetroDABRadio/portable/manual_screen.py:47
+msgid "Andere positie richting"
+msgstr "Richtung der anderen Position"
+
+#: RetroDABRadio/portable/manual_screen.py:27
+msgid "Andere satelliet (positie invullen)"
+msgstr "Anderer Satellit (Position eingeben)"
+
+#: RetroDABRadio/portable/manual_screen.py:55
+msgid "Annuleren"
+msgstr "Abbrechen"
+
+#: RetroDABRadio/portable/plugin.py:1603
+#, python-format
+msgid "Audio-uitvoer gestopt (code %s). Zie /tmp/vhretrodab_gst.log"
+msgstr "Audioausgabe gestoppt (Code %s). Siehe /tmp/vhretrodab_gst.log"
+
+#: RetroDABRadio/portable/manual_screen.py:37
+msgid "Auto"
+msgstr "Automatisch"
+
+#: RetroDABRadio/portable/plugin.py:1661
+msgid "Auto (find DAB PID)"
+msgstr "Auto (DAB-PID suchen)"
+
+#: RetroDABRadio/i18n.py:90
+msgid "Automatisch (taal van ontvanger)"
+msgstr "Automatisch (Sprache des Receivers)"
+
+#: RetroDABRadio/portable/radio.py:651
+msgid "Automatisch PID zoeken"
+msgstr "PID automatisch suchen"
+
+#: RetroDABRadio/radio_main.py:336
+msgid "Automatisch zoeken (OpenATV scanner)"
+msgstr "Automatische Suche (OpenATV)"
+
+#: RetroDABRadio/portable/radio.py:656
+#, python-format
+msgid "Bekend DAB-PID %d"
+msgstr "Bekannter DAB-PID %d"
+
+#: RetroDABRadio/portable/plugin.py:1713
+#, python-format
+msgid "Bekende DAB-PID's controleren op %s ..."
+msgstr "Bekannte DAB-PIDs auf %s prüfen ..."
+
+#: RetroDABRadio/portable/radio.py:436
+msgid "Bekende frequentie opnieuw zoeken"
+msgstr "Bekannte Frequenz erneut suchen"
+
+#: RetroDABRadio/portable/radio.py:269
+#, python-format
+msgid "Bouquet niet verwijderd: %s"
+msgstr "Bouquet nicht entfernt: %s"
+
+#: RetroDABRadio/portable/plugin.py:1124
+#, python-format
+msgid "Cannot save: %s"
+msgstr "Speichern nicht möglich: %s"
+
+#: RetroDABRadio/portable/plugin.py:1122
+#, python-format
+msgid "Channel linked to %s"
+msgstr "Sender mit %s verknüpft"
+
+#: RetroDABRadio/portable/plugin.py:866
+msgid "Channels"
+msgstr "Sender"
+
+#: RetroDABRadio/portable/plugin.py:1715
+#, python-format
+msgid "Checking PID %d on %s ..."
+msgstr "Prüfe PID %d auf %s ..."
+
+#: RetroDABRadio/portable/manual_tuning.py:19
+msgid "Controleer satelliet, frequentie, symbolrate en MIS/PLS."
+msgstr "Satellit, Frequenz, Symbolrate und MIS/PLS prüfen."
+
+#: RetroDABRadio/portable/manual_screen.py:52
+msgid "DAB PID (0 = automatisch, decimaal)"
+msgstr "DAB-PID (0 = automatisch, dezimal)"
+
+#: RetroDABRadio/portable/radio.py:667
+msgid "DAB PID (decimaal; 1–8190)"
+msgstr "DAB-PID (dezimal; 1–8190)"
+
+#: RetroDABRadio/portable/plugin.py:1669
+msgid "DAB PID (e.g. from the PMT or KingOfSat)"
+msgstr "DAB-PID (z. B. aus PMT oder KingOfSat)"
+
+#: RetroDABRadio/portable/plugin.py:853
+msgid "DAB+ & MPE radio from satellite"
+msgstr "DAB+- und MPE-Satellitenradio"
+
+#: RetroDABRadio/radio_main.py:434
+msgid "DAB+ satellietradio"
+msgstr "DAB+-Satellitenradio"
+
+#: RetroDABRadio/radio_main.py:431
+msgid "DAB+ satellietradio  |  "
+msgstr "DAB+-Satellitenradio  |  "
+
+#: RetroDABRadio/satellites.py:27
+msgid "DAB+ via antenne"
+msgstr "DAB+ über Antenne"
+
+#: RetroDABRadio/portable/radio.py:434 RetroDABRadio/radio_main.py:335
+msgid "DAB+ zenders zoeken"
+msgstr "DAB+-Sender suchen"
+
+#: RetroDABRadio/portable/radio.py:706
+msgid "DAB+ zoeken"
+msgstr "DAB+-Suche"
+
+#: RetroDABRadio/portable/radio.py:644 RetroDABRadio/portable/radio.py:658
+#, python-format
+msgid "DAB+ zoeken op %s"
+msgstr "DAB+-Suche auf %s"
+
+#: RetroDABRadio/portable/plugin.py:1716
+#, python-format
+msgid "DAB-PID zoeken op %s ..."
+msgstr "Suche DAB-PID auf %s ..."
+
+#: RetroDABRadio/portable/plugin.py:898
+msgid "DAB-frequenties online controleren..."
+msgstr "DAB-Frequenzen online prüfen..."
+
+#: RetroDABRadio/portable/radio.py:239
+msgid "DAB-pakketten vernieuwen"
+msgstr "DAB-Pakete aktualisieren"
+
+#: RetroDABRadio/plugin.py:14
+#, python-format
+msgid "DAB-radio kan niet starten: %s"
+msgstr "DAB-Radio konnte nicht starten: %s"
+
+#: RetroDABRadio/portable/radio.py:267
+msgid "DAB-radiobouquet verwijderd. Scans behouden."
+msgstr "DAB-Radio-Bouquet entfernt. Suchergebnisse erhalten."
+
+#: RetroDABRadio/portable/radio.py:240
+msgid "DAB-radiobouquet verwijderen"
+msgstr "DAB-Radio-Bouquet entfernen"
+
+#: RetroDABRadio/radio_main.py:374
+msgid "DAB-scan niet gestart. Zet 'Bestaande zenders wissen' op NEE."
+msgstr "DAB-Suche nicht gestartet. „Vorhandene Sender löschen“ auf NEIN setzen."
+
+#: RetroDABRadio/radio_main.py:385
+#, python-format
+msgid "DAB-scanner kon niet starten:\n%s"
+msgstr "DAB-Suche konnte nicht starten:\n%s"
+
+#: RetroDABRadio/radio_main.py:63
+msgid "DAB-zenders laden..."
+msgstr "DAB-Sender laden..."
+
+#: RetroDABRadio/portable/manual_tuning.py:23
+msgid "DVB-S gebruikt QPSK en geen MIS."
+msgstr "DVB-S verwendet QPSK und kein MIS."
+
+#: RetroDABRadio/portable/plugin.py:865
+msgid "Delete"
+msgstr "Löschen"
+
+#: RetroDABRadio/portable/radio.py:400
+msgid "Er loopt een opname. Probeer straks opnieuw."
+msgstr "Aufnahme läuft. Später erneut versuchen."
+
+#: RetroDABRadio/portable/radio.py:342 RetroDABRadio/portable/radio.py:432 RetroDABRadio/radio_main.py:330
+msgid "Er loopt een opname. Zoeken is nu niet mogelijk."
+msgstr "Eine Aufnahme läuft. Suche nicht möglich."
+
+#: RetroDABRadio/portable/plugin.py:1535 RetroDABRadio/portable/plugin.py:1601
+#, python-format
+msgid "Fout: %s"
+msgstr "Fehler: %s"
+
+#: RetroDABRadio/portable/west5.py:10
+msgid "Frankrijk – Métropolitain 1 + 2"
+msgstr "Frankreich – Métropolitain 1 + 2"
+
+#: RetroDABRadio/portable/manual_screen.py:48
+msgid "Frequentie (MHz of kHz)"
+msgstr "Frequenz (MHz oder kHz)"
+
+#: RetroDABRadio/native_bouquets.py:60 RetroDABRadio/radio_main.py:309 RetroDABRadio/radio_main.py:58
+msgid "Frequentie onbekend"
+msgstr "Frequenz unbekannt"
+
+#: RetroDABRadio/portable/bouquets.py:42
+msgid "Frequenties niet voorbereid"
+msgstr "Frequenzen nicht vorbereitet"
+
+#: RetroDABRadio/portable/plugin.py:1827
+msgid "Geen DAB gevonden: probeer GROEN > PID handmatig"
+msgstr "Kein DAB gefunden: GRÜN > Manueller PID"
+
+#: RetroDABRadio/radio_main.py:307
+msgid "Geen DAB-bouquet gevonden"
+msgstr "Kein DAB-Bouquet gefunden"
+
+#: RetroDABRadio/bouquet_tree.py:70
+msgid "Geen DAB-zenders voor ingestelde satellieten"
+msgstr "Keine DAB-Sender für konfigurierte Satelliten"
+
+#: RetroDABRadio/portable/radio.py:456
+msgid "Geen DVB-transponder afgestemd."
+msgstr "Kein DVB-Transponder eingestellt."
+
+#: RetroDABRadio/portable/plugin.py:1043
+msgid "Geen afstemservice voor dit pakket. Druk GROEN om te zoeken."
+msgstr "Kein Abstimmservice für dieses Paket. GRÜN zum Suchen drücken."
+
+#: RetroDABRadio/portable/radio.py:550
+msgid "Geen bekende DAB-frequenties op ingestelde satellieten."
+msgstr "Keine bekannten DAB-Frequenzen auf konfigurierten Satelliten."
+
+#: RetroDABRadio/portable/radio.py:494 RetroDABRadio/portable/radio.py:631
+msgid "Geen frequenties voor deze satelliet."
+msgstr "Keine Frequenzen für diesen Satelliten."
+
+#: RetroDABRadio/portable/bouquets.py:47
+msgid "Geen geschikte DAB-zenders gevonden"
+msgstr "Keine geeigneten DAB-Sender gefunden"
+
+#: RetroDABRadio/portable/radio.py:392
+msgid "Geen passende satellieten/pakketten gevonden. Druk BLAUW."
+msgstr "Keine passenden Satelliten/Pakete gefunden. BLAU drücken."
+
+#: RetroDABRadio/portable/radio.py:743
+msgid "Geen tunerlock. Controleer frequentie, symbolrate, FEC en MIS."
+msgstr "Kein Tuner-Lock. Frequenz, Symbolrate, FEC und MIS prüfen."
+
+#: RetroDABRadio/portable/manual_screen.py:22
+msgid "Handmatig DAB+ zoeken"
+msgstr "Manuelle DAB+-Suche"
+
+#: RetroDABRadio/portable/radio.py:439
+msgid "Handmatig satelliet / frequentie / PID invoeren"
+msgstr "Satellit / Frequenz / PID manuell eingeben"
+
+#: RetroDABRadio/portable/radio.py:535
+#, python-format
+msgid "Handmatig zoeken niet gestart: %s"
+msgstr "Manuelle Suche nicht gestartet: %s"
+
+#: RetroDABRadio/radio_main.py:337
+msgid "Handmatig zoeken: satelliet, frequentie en PID"
+msgstr "Manuelle Suche: Satellit, Frequenz und PID"
+
+#: RetroDABRadio/portable/radio.py:531
+msgid "Handmatige afstemservice ontbreekt"
+msgstr "Manueller Abstimmservice fehlt"
+
+#: RetroDABRadio/radio_main.py:363
+#, python-format
+msgid "Handmatige scanner kon niet starten: %s"
+msgstr "Manuelle Suche konnte nicht starten: %s"
+
+#: RetroDABRadio/portable/radio.py:440
+msgid "Huidige transponder: PID handmatig"
+msgstr "Aktueller Transponder: PID manuell"
+
+#: RetroDABRadio/satellites.py:28
+msgid "IP-radio / bron onbekend"
+msgstr "IP-Radio / Quelle unbekannt"
+
+#: RetroDABRadio/portable/plugin.py:1680
+#, python-format
+msgid "Invalid PID: %s"
+msgstr "Ungültiger PID: %s"
+
+#: RetroDABRadio/portable/west5.py:13
+msgid "Italië – MEDIADAB"
+msgstr "Italien – MEDIADAB"
+
+#: RetroDABRadio/portable/west5.py:11
+msgid "Italië – RAI DAB+"
+msgstr "Italien – RAI DAB+"
+
+#: RetroDABRadio/portable/west5.py:12
+msgid "Italië – RAI DAB+ Test"
+msgstr "Italien – RAI DAB+ Test"
+
+#: RetroDABRadio/portable/manual_screen.py:38
+msgid "Ja"
+msgstr "Ja"
+
+#: RetroDABRadio/portable/radio.py:380
+msgid "Kies een DAB-pakket"
+msgstr "DAB-Paket wählen"
+
+#: RetroDABRadio/radio_main.py:319 RetroDABRadio/radio_main.py:62
+msgid "Kies een DAB-zender"
+msgstr "DAB-Sender wählen"
+
+#: RetroDABRadio/portable/radio.py:90
+msgid "Kies een pakket"
+msgstr "Paket wählen"
+
+#: RetroDABRadio/portable/radio.py:376 RetroDABRadio/portable/radio.py:85
+msgid "Kies een satelliet"
+msgstr "Satellit wählen"
+
+#: RetroDABRadio/portable/radio.py:627
+msgid "Kies eerst een satelliet."
+msgstr "Zuerst einen Satelliten wählen."
+
+#: RetroDABRadio/portable/plugin.py:914 RetroDABRadio/portable/plugin.py:916
+msgid "Lijst opgeslagen; heropen de app"
+msgstr "Liste gespeichert; App erneut öffnen"
+
+#: RetroDABRadio/portable/plugin.py:1572
+#, python-format
+msgid "Luistert naar: %s"
+msgstr "Wiedergabe: %s"
+
+#: RetroDABRadio/portable/vista.py:195
+msgid "MPE radio"
+msgstr "MPE-Radio"
+
+#: RetroDABRadio/portable/plugin.py:1661
+msgid "Manual PID"
+msgstr "Manueller PID"
+
+#: RetroDABRadio/radio_main.py:318
+msgid "Meerdere satellieten"
+msgstr "Mehrere Satelliten"
+
+#: RetroDABRadio/portable/manual_screen.py:49
+msgid "Modulatie"
+msgstr "Modulation"
+
+#: RetroDABRadio/portable/manual_screen.py:50
+msgid "Multistream gebruiken"
+msgstr "Multistream verwenden"
+
+#: RetroDABRadio/portable/manual_screen.py:38
+msgid "Nee"
+msgstr "Nein"
+
+#: RetroDABRadio/portable/plugin.py:1825
+#, python-format
+msgid "No DAB: IP radios on PID %s, not supported yet"
+msgstr "Kein DAB: IP-Radio auf PID %s, noch nicht unterstützt"
+
+#: RetroDABRadio/portable/plugin.py:985
+msgid "No frequencies: check transponder_dab.txt"
+msgstr "Keine Frequenzen: transponder_dab.txt prüfen"
+
+#: RetroDABRadio/portable/radio.py:391
+msgid "OK: openen / luisteren   ·   GROEN: zoeken   ·   EXIT: terug"
+msgstr "OK: öffnen / hören   ·   GRÜN: suchen   ·   EXIT: zurück"
+
+#: RetroDABRadio/online_lists.py:154
+msgid "Offline: bestaande lijst behouden"
+msgstr "Offline: vorhandene Liste beibehalten"
+
+#: RetroDABRadio/portable/manual_tuning.py:21
+msgid "Onbekende tunerinstelling."
+msgstr "Unbekannte Tuner-Einstellung."
+
+#: RetroDABRadio/portable/radio.py:689
+msgid "Ongeldige PID: kies 1 t/m 8190."
+msgstr "Ungültige PID: 1 bis 8190 wählen."
+
+#: RetroDABRadio/portable/manual_tuning.py:47
+msgid "Ongeldige handmatige lijst."
+msgstr "Ungültige manuelle Liste."
+
+#: RetroDABRadio/portable/plugin.py:1608
+#, python-format
+msgid "Ontvangst gestopt (code %s), audiocode %s"
+msgstr "Empfang gestoppt (Code %s), Audiocode %s"
+
+#: RetroDABRadio/portable/manual_screen.py:31 RetroDABRadio/satellites.py:12
+msgid "Oost"
+msgstr "Ost"
+
+#: RetroDABRadio/portable/radio.py:692
+msgid "PID automatisch"
+msgstr "PID automatisch"
+
+#: RetroDABRadio/portable/radio.py:651
+msgid "PID handmatig invoeren"
+msgstr "PID manuell eingeben"
+
+#: RetroDABRadio/portable/manual_screen.py:51
+msgid "PLS-code (indien MIS)"
+msgstr "PLS-Code (wenn MIS)"
+
+#: RetroDABRadio/portable/manual_screen.py:51
+msgid "PLS-modus (indien MIS)"
+msgstr "PLS-Modus (wenn MIS)"
+
+#: RetroDABRadio/portable/manual_screen.py:49
+msgid "Polarisatie"
+msgstr "Polarisation"
+
+#: RetroDABRadio/radio_main.py:410
+msgid "Radiotekst wordt opgehaald..."
+msgstr "Radiotext wird geladen..."
+
+#: RetroDABRadio/portable/manual_screen.py:45
+msgid "Satelliet"
+msgstr "Satellit"
+
+#: RetroDABRadio/portable/radio.py:485 RetroDABRadio/portable/radio.py:522
+msgid "Satelliet niet ingesteld in de tunerconfiguratie."
+msgstr "Satellit nicht im Tuner konfiguriert."
+
+#: RetroDABRadio/bouquet_tree.py:31 RetroDABRadio/radio_main.py:308 RetroDABRadio/radio_main.py:318 RetroDABRadio/satellites.py:10 RetroDABRadio/satellites.py:17 RetroDABRadio/satellites.py:24 RetroDABRadio/satellites.py:30 RetroDABRadio/satellites.py:32 RetroDABRadio/satellites.py:8
+msgid "Satelliet onbekend"
+msgstr "Unbekannter Satellit"
+
+#: RetroDABRadio/radio_main.py:57
+msgid "Satelliet: onbekend"
+msgstr "Satellit: unbekannt"
+
+#: RetroDABRadio/portable/radio.py:377
+msgid "Satellieten"
+msgstr "Satelliten"
+
+#: RetroDABRadio/portable/plugin.py:864
+msgid "Scan"
+msgstr "Suche"
+
+#: RetroDABRadio/portable/plugin.py:1660
+msgid "Scan this transponder"
+msgstr "Diesen Transponder durchsuchen"
+
+#: RetroDABRadio/portable/plugin.py:863
+msgid "Stop"
+msgstr "Stopp"
+
+#: RetroDABRadio/portable/plugin.py:1428
+msgid "Stopped"
+msgstr "Gestoppt"
+
+#: RetroDABRadio/portable/manual_screen.py:50
+msgid "Stream-ID (indien MIS)"
+msgstr "Stream-ID (wenn MIS)"
+
+#: RetroDABRadio/portable/manual_screen.py:48
+msgid "Symbolrate (kS/s)"
+msgstr "Symbolrate (kS/s)"
+
+#: RetroDABRadio/portable/manual_screen.py:49
+msgid "Systeem"
+msgstr "System"
+
+#: RetroDABRadio/i18n.py:103 RetroDABRadio/portable/radio.py:241 RetroDABRadio/radio_main.py:339
+msgid "Taal / Language"
+msgstr "Sprache"
+
+#: RetroDABRadio/i18n.py:102
+#, python-format
+msgid "Taal niet opgeslagen: %s"
+msgstr "Sprache nicht gespeichert: %s"
+
+#: RetroDABRadio/i18n.py:100
+msgid "Taal opgeslagen. Open de DAB Radio opnieuw."
+msgstr "Sprache gespeichert. DAB Radio erneut öffnen."
+
+#: RetroDABRadio/portable/radio.py:275
+msgid "Tijdens zoeken of opnemen kan de zenderlijst niet worden bijgewerkt."
+msgstr "Senderliste kann während Suche oder Aufnahme nicht aktualisiert werden."
+
+#: RetroDABRadio/portable/plugin.py:1053
+msgid "Transponder afstemmen..."
+msgstr "Transponder abstimmen..."
+
+#: RetroDABRadio/portable/plugin.py:1687
+msgid "Transponder niet gevonden. Kies eerst een satellietfrequentie."
+msgstr "Transponder nicht gefunden. Zuerst eine Satellitenfrequenz wählen."
+
+#: RetroDABRadio/portable/radio.py:237
+msgid "VanHUNENdab radiobouquet"
+msgstr "VanHUNENdab Radio-Bouquet"
+
+#: RetroDABRadio/portable/plugin.py:1524 RetroDABRadio/portable/radio.py:424
+#, python-format
+msgid "Verbinden met %s ..."
+msgstr "Verbinde mit %s ..."
+
+#: RetroDABRadio/radio_main.py:311
+msgid "Voer DAB+ Scan uit in OpenATV en druk BLAUW"
+msgstr "DAB+-Suche in OpenATV starten, dann BLAU"
+
+#: RetroDABRadio/portable/manual_screen.py:54
+msgid "Voorbeeld: 12168 MHz = 12168000 kHz. PID 0 zoekt automatisch EDI en ETI."
+msgstr "Beispiel: 12168 MHz = 12168000 kHz. PID 0 sucht EDI und ETI automatisch."
+
+#: RetroDABRadio/portable/plugin.py:1579
+#, python-format
+msgid "Wachten op DAB-data: %s"
+msgstr "Warte auf DAB-Daten: %s"
+
+#: RetroDABRadio/portable/manual_screen.py:31 RetroDABRadio/satellites.py:12
+msgid "West"
+msgstr "West"
+
+#: RetroDABRadio/portable/radio.py:290
+#, python-format
+msgid "Zenderlijst niet bijgewerkt: %s"
+msgstr "Senderliste nicht aktualisiert: %s"
+
+#: RetroDABRadio/portable/radio.py:238
+msgid "Zenderlijst opbouwen / bijwerken"
+msgstr "Senderliste erstellen / aktualisieren"
+
+#: RetroDABRadio/portable/radio.py:694
+#, python-format
+msgid "Zoek DAB-zenders op %s (%s)?\nBestaande gewone zenderlijsten blijven behouden."
+msgstr "DAB-Sender auf %s (%s) suchen?\nVorhandene normale Senderlisten bleiben erhalten."
+
+#: RetroDABRadio/portable/plugin.py:1759
+#, python-format
+msgid "Zoeken %s (%s%s) ..."
+msgstr "Suche auf %s (%s%s) ..."
+
+#: RetroDABRadio/portable/plugin.py:1798
+#, python-format
+msgid "Zoeken %s: %d pakketten, %d zenders (%d s)"
+msgstr "Suche %s: %d Pakete, %d Sender (%d s)"
+
+#: RetroDABRadio/portable/radio.py:759
+msgid "Zoeken geannuleerd."
+msgstr "Suche abgebrochen."
+
+#: RetroDABRadio/portable/plugin.py:1840
+#, python-format
+msgid "Zoeken gestopt (code %s), zie /tmp/vhretrodab_scan.log"
+msgstr "Suche gestoppt (Code %s), siehe /tmp/vhretrodab_scan.log"
+
+#: RetroDABRadio/portable/radio.py:731
+msgid "Zoeken gestopt: opname actief."
+msgstr "Suche gestoppt: Aufnahme aktiv."
+
+#: RetroDABRadio/portable/plugin.py:1815
+#, python-format
+msgid "Zoeken mislukt: %s"
+msgstr "Suche fehlgeschlagen: %s"
+
+#: RetroDABRadio/portable/radio.py:482 RetroDABRadio/portable/radio.py:502
+msgid "Zoeken nu niet mogelijk (opname of actieve afstemming)."
+msgstr "Suche nicht möglich (Aufnahme oder Abstimmung aktiv)."
+
+#: RetroDABRadio/portable/radio.py:303
+msgid "Zoeken voltooid"
+msgstr "Suche abgeschlossen"
+
+#: RetroDABRadio/portable/plugin.py:1803
+#, python-format
+msgid "Zoeken voltooid: %d pakketten, %d zenders opgeslagen (%s)"
+msgstr "Suche abgeschlossen: %d Pakete, %d Sender gespeichert (%s)"
+
+#: RetroDABRadio/portable/plugin.py:1708 RetroDABRadio/portable/plugin.py:1754 RetroDABRadio/portable/radio.py:498
+#, python-format
+msgid "Zoekfout: %s"
+msgstr "Suchfehler: %s"
+
+#: RetroDABRadio/online_lists.py:100 RetroDABRadio/online_lists.py:103 RetroDABRadio/online_lists.py:105
+msgid "eigen dab.xml behouden"
+msgstr "Eigene dab.xml beibehalten"
+
+#: RetroDABRadio/bouquet_tree.py:27 RetroDABRadio/bouquet_tree.py:32
+msgid "frequentie onbekend"
+msgstr "Frequenz unbekannt"
+
+#: RetroDABRadio/online_lists.py:116
+msgid "ingebouwde DAB-lijst actueel"
+msgstr "Integrierte DAB-Liste aktuell"
+
+#: RetroDABRadio/online_lists.py:120
+msgid "native DAB-lijst bijgewerkt"
+msgstr "Native DAB-Liste aktualisiert"
+
+#: RetroDABRadio/online_lists.py:109
+msgid "native versie niet gecontroleerd; geen wijziging"
+msgstr "Native Version nicht geprüft; keine Änderung"
+
+#: RetroDABRadio/portable/radio.py:94
+msgid "● Herladen"
+msgstr "● Neu laden"
+
+#: RetroDABRadio/portable/radio.py:93 RetroDABRadio/radio_main.py:67
+msgid "● Pakketten"
+msgstr "● Pakete"
+
+#: RetroDABRadio/portable/radio.py:91 RetroDABRadio/radio_main.py:65
+msgid "● Scherm zwart"
+msgstr "● Bildschirm aus"
+
+#: RetroDABRadio/radio_main.py:68
+msgid "● Vernieuwen  |  0: Model"
+msgstr "● Aktualisieren  |  0: Modell"
+
+#: RetroDABRadio/radio_main.py:103
+msgid "● Vernieuwen | "
+msgstr "● Aktualisieren | "
+
+#: RetroDABRadio/radio_main.py:98
+msgid "● Vernieuwen | DAB-lijst controleren..."
+msgstr "● Aktualisieren | DAB-Liste prüfen..."
+
+#: RetroDABRadio/portable/radio.py:94
+msgid "● Zenderlijst"
+msgstr "● Senderliste"
+
+#: RetroDABRadio/portable/radio.py:92 RetroDABRadio/radio_main.py:66
+msgid "● Zoeken"
+msgstr "● Suche"
+
+#~ msgid "DAB+ satellietradio voor OpenATV en OpenPLi"
+#~ msgstr "DAB+-Satellitenradio für OpenATV und OpenPLi"
+
+#~ msgid "DAB-scanner kon niet starten:\\n%s"
+#~ msgstr "DAB-Suche konnte nicht starten:\n%s"
+
+#~ msgid "Taal van van HUNEN DAB Radio instellen"
+#~ msgstr "Sprache von van HUNEN DAB Radio einstellen"

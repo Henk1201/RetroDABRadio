@@ -1,9 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Local, offline localization for the van HUNEN screens."""
-import json
+"""GNU gettext catalogs, with Enigma2 language or a per-plugin override."""
+import gettext
+import logging
 import os
 import tempfile
 from functools import lru_cache
+
+from .storage import DATA_DIR
 
 LANGUAGES = (
     ("nl", "Nederlands"), ("en", "English"), ("de", "Deutsch"),
@@ -11,9 +14,10 @@ LANGUAGES = (
     ("cs", "Čeština"), ("pl", "Polski"),
 )
 SUPPORTED = frozenset(code for code, _ in LANGUAGES)
-from .storage import DATA_DIR
 SETTINGS = os.path.join(DATA_DIR, "language")
 LOCALE = os.path.join(os.path.dirname(__file__), "locale")
+DOMAIN = "RetroDABRadio"
+log = logging.getLogger(__name__)
 
 def normalize(value):
     code = str(value or "").lower().replace("-", "_").split("_", 1)[0].split(".", 1)[0]
@@ -42,16 +46,25 @@ def active_language():
 @lru_cache(maxsize=8)
 def catalog(code):
     if code not in SUPPORTED:
-        return {}
+        return gettext.NullTranslations()
     try:
-        with open(os.path.join(LOCALE, code + ".json"), encoding="utf-8") as stream:
-            data = json.load(stream)
-        return data if isinstance(data, dict) else {}
-    except (OSError, ValueError):
-        return {}
+        # Keep the domain local: never change the receiver's global gettext
+        # domain or environment. The language can change while Enigma2 runs.
+        return gettext.translation(DOMAIN, localedir=LOCALE,
+                                   languages=[code], fallback=True)
+    except (OSError, ValueError, UnicodeError) as error:
+        log.warning("Cannot load %s gettext catalog: %s", code, error)
+        return gettext.NullTranslations()
+
 
 def tr(message):
-    return catalog(active_language()).get(message, message)
+    return catalog(active_language()).gettext(message)
+
+
+def N_(message):
+    """Mark a literal for extraction, but translate it only when displayed."""
+    return message
+
 
 def save_selection(value):
     if value != "auto" and value not in SUPPORTED:

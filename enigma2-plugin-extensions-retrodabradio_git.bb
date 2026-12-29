@@ -10,19 +10,31 @@ inherit allarch gitpkgv
 
 SRC_URI = "git://github.com/Henk1201/RetroDABRadio.git;protocol=https;branch=main"
 SRCREV = "${AUTOREV}"
-PV = "2.5.5+git${SRCPV}"
-PKGV = "2.5.5+git${GITPKGV}"
+PV = "2.5.6+git${SRCPV}"
+PKGV = "2.5.6+git${GITPKGV}"
 
 # Newer BitBake releases unpack into UNPACKDIR, rather than WORKDIR.
 S = "${@d.getVar('UNPACKDIR') or d.getVar('WORKDIR')}/git"
+
+DEPENDS += "gettext-native"
 
 RDEPENDS:${PN} = "enigma2 python3-core python3-ctypes python3-pygobject faad2 gstreamer1.0 gstreamer1.0-plugins-base-app gstreamer1.0-plugins-base-audioconvert gstreamer1.0-plugins-base-audioresample gstreamer1.0-plugin-dvbmediasink"
 # Optional fallback, not needed for the timed PCM path.
 RRECOMMENDS:${PN} = "ffmpeg gstreamer1.0-plugins-good-wavparse"
 
+do_compile() {
+    install -d ${B}/locale
+    for po in ${S}/po/*.po; do
+        lang="$(basename "$po" .po)"
+        install -d "${B}/locale/$lang/LC_MESSAGES"
+        msgfmt --check -o "${B}/locale/$lang/LC_MESSAGES/RetroDABRadio.mo" "$po"
+    done
+}
+
 do_install() {
     install -d ${D}${libdir}/enigma2/python/Plugins/Extensions/RetroDABRadio
     cp -R --no-preserve=ownership ${S}/RetroDABRadio/. ${D}${libdir}/enigma2/python/Plugins/Extensions/RetroDABRadio/
+    cp -R --no-preserve=ownership ${B}/locale ${D}${libdir}/enigma2/python/Plugins/Extensions/RetroDABRadio/
     find ${D} -type d -name __pycache__ -prune -exec rm -rf {} +
     find ${D} -name '*.pyc' -delete
     find ${D} -name '.gitkeep' -delete
