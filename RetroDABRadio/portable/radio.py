@@ -16,7 +16,8 @@ from Screens.ChoiceBox import ChoiceBox
 from Screens.MessageBox import MessageBox
 from enigma import loadPNG, eTimer, eServiceReference, ePicLoad
 from ..layout import scaled, xy
-from .. import bouquet_tree
+from .. import bouquet_tree, visuals
+from ..visual_widgets import VisualRequest, create_logo_list, refresh_logo_list
 from ..satellites import configured_positions, sat_label, sat_position
 from . import plugin as backend
 from . import vista
@@ -25,27 +26,10 @@ from . import canali_dab, manual_tuning, west5, astra28, artwork
 BOUQUET_DISABLED=os.path.join(backend.online_lists.DIRECTORY,"bouquet-disabled")
 
 IMAGE=os.path.join(os.path.dirname(os.path.dirname(__file__)), 'radio_bg_photo.png')
-# Coordinates authored for 1920x1080; shared scaler covers HD and WQHD skins.
-def lbl(name,x,y,w,h,fs=30,fg="#f6d495"):
-    return ('<widget name="%s" position="%d,%d" size="%d,%d" font="Regular;%d" '
-            'foregroundColor="%s" backgroundColor="#14262d" transparent="1" zPosition="2" />') % (name,x,y,w,h,fs,fg)
+from ..radio_skin import ART, LOGO, SLIDE, METER, box_size, portable_skin
+
 def skin():
-    parts=['<screen name="VanHunenPortableRadio" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="#090909" title="van HUNEN DAB Radio">',
-           '<widget name="background" position="0,0" size="1920,1080" zPosition="-1" />',
-           lbl('key_red',60,28,400,68,34,'#ff7777'),lbl('key_green',450,28,400,68,34,'#65ec76'),
-           lbl('key_yellow',850,28,400,68,34,'#ffe45c'),lbl('key_blue',1260,28,600,68,34,'#71bfff'),
-           lbl('titolo',1220,165,580,46,36),lbl('satellite',1220,230,570,48,32),
-           lbl('frequency',1220,280,570,44,30),lbl('sottotitolo',1220,326,570,44,30,'#e4f8e7'),lbl('name',1220,372,570,76,38,'#e4f8e7'),
-           lbl('where',1410,450,390,60,28),lbl('info',1410,512,390,72,26,'#e4f8e7'),
-           '<widget name="slide" position="1220,450" size="140,140" zPosition="3" alphatest="on" />',
-           '<widget name="list" position="1220,596" size="580,360" font="Regular;30" itemHeight="50" scrollbarMode="showOnDemand" backgroundColor="#14262d" foregroundColor="#f7e7c3" backgroundColorSelected="#52452f" foregroundColorSelected="#ffffff" zPosition="2" />',
-           '<widget name="album" position="95,550" size="240,240" zPosition="3" alphatest="on" />',
-           lbl('text',95,805,1040,88,30,'#e4f8e7'),lbl('status',95,920,1040,64,28,'#f6d495')]
-    # Real PCM levels only; do not generate simulated levels.
-    for i in range(vista.NBAR):
-        parts.append('<widget name="vu%d" position="%d,905" size="10,2" backgroundColor="#d2aa57" zPosition="1" />'%(i,100+i*18))
-    parts.append('</screen>')
-    return scaled(''.join(parts))
+    return portable_skin(vista.NBAR)
 
 class VanHunenPortableRadio(backend.PantaSatDAB):
     def __init__(self,session,native_manual=False,start_key=None,start_west5=False):
@@ -54,8 +38,8 @@ class VanHunenPortableRadio(backend.PantaSatDAB):
         self.start_west5=start_west5
         self.skin = skin()
         # PantaSat's meter helper uses 1280x720 virtual coordinates.
-        vista.MAIN_VU=dict(x=67,step=12,w=7,base=604,h=22)
-        backend.SLIDE_W,backend.SLIDE_H=xy(140,140)
+        vista.MAIN_VU=dict(METER)
+        backend.SLIDE_W,backend.SLIDE_H=box_size(SLIDE)
         self.available_sats=configured_positions()
         self.pending_scan=None
         self.pending_pid=None
@@ -69,19 +53,15 @@ class VanHunenPortableRadio(backend.PantaSatDAB):
         super().__init__(session)
         self['background']=Pixmap()
         self['album']=Pixmap()
+        self['station_logo']=Pixmap()
+        self['traffic']=Label('')
         self._album_dir=tempfile.mkdtemp(prefix="vhretrodab-art-")
-        self._album_query=None
-        self._album_started=None
-        self._album_worker=None
-        self._album_results=queue.Queue()
-        self._album_generation=0
-        self._album_decode=None
-        self._album_pic=ePicLoad()
-        self._album_pic.PictureData.get().append(self.album_decoded)
-        self._album_timer=eTimer()
-        self._album_timer.callback.append(self.album_tick)
-        self.onClose.append(self.album_close)
-        self.onLayoutFinish.append(self.album_start)
+        self._album=VisualRequest(self,'album',lambda:box_size(ART))
+        self._logo=VisualRequest(self,'station_logo',lambda:box_size(LOGO),self.refresh_logo_rows)
+        self._playing_logo=None
+        self._dlplus_track=None
+        self['list']=create_logo_list(self.row_logo,height=50,width=610)
+        self.onClose.append(self.art_close)
         self['satellite']=Label(tr('Kies een satelliet'))
         self['frequency']=Label('')
         if hasattr(self['list'],'onSelectionChanged'):
@@ -111,78 +91,87 @@ class VanHunenPortableRadio(backend.PantaSatDAB):
             self.onClose.append(self.manual_timer.stop)
         self.onShown.append(self.reset_idle)
 
-    def album_start(self):
-        # Older Enigma2 versions only accept bound methods or source code
-        # in onLayoutFinish. A lambda causes exec() to fail.
-        self._album_timer.start(1000, False)
-
     def manual_start(self):
         self.manual_timer.start(400, True)
 
-    def album_reset(self):
-        self._album_generation+=1
-        self._album_query=None
-        self._album_started=None
-        self._album_decode=None
-        self['album'].hide()
+    def refresh_logo_rows(self):
+        refresh_logo_list(self['list'])
+
+    def row_logo(self,row):
+        if len(row)<2 or not isinstance(row[1],tuple) or len(row[1])!=3:
+            return None
+        filename,en,station=row[1]
+        return visuals.local_logo(visuals.portable_key(filename,en,station),en.get("eid"),station.get("sid"))
 
     def ferma(self):
         super().ferma()
-        if hasattr(self, "_album_generation"):
-            self.album_reset()
+        if hasattr(self,"_album"):
+            self._album.clear()
+            self._logo.clear()
+            self._playing_logo=None
+            self._dlplus_track=None
+            self['traffic'].setText('')
 
-    def track_art(self, event):
-        if not self.in_ascolto:
-            return
-        track=artwork.track_from_event(event)
-        if track is None or track == self._album_query:
-            return
-        self._album_generation+=1
-        self._album_query=track
-        self._album_started=None
-        self['album'].hide()
+    def request_station_logo(self,filename,ensemble,station):
+        key=visuals.portable_key(filename,ensemble,station)
+        bearer=visuals.identity(ensemble,station)
+        eid,sid=ensemble.get("eid"),station.get("sid")
+        self._logo.request((key,bearer),lambda:visuals.lookup(key,eid,sid,bearer=bearer))
 
-    def album_tick(self):
-        try:
-            while True:
-                generation, data=self._album_results.get_nowait()
-                if generation != self._album_generation or not data:
+    def station_metadata(self,event):
+        # Match the currently playing transport and subchannel, never a station name alone.
+        current=self._playing_logo
+        if not current or not self.in_ascolto:
+            return
+        filename,ensemble,station=current
+        for en in event.get("list",[]):
+            if str(en.get("dest"))!=str(ensemble.get("dest")):
+                continue
+            for sv in en.get("services",[]):
+                if sv.get("subch")!=station.get("subch"):
                     continue
-                path=os.path.join(self._album_dir,"album.jpg")
-                with open(path,"wb") as stream:
-                    stream.write(data)
-                size=xy(240,240)
-                self._album_decode=generation
-                self._album_pic.setPara((size[0],size[1],1,1,False,1,"#00000000"))
-                self._album_pic.startDecode(path)
-        except queue.Empty:
-            pass
-        except Exception as error:
-            print("[RetroDAB] album display:",error)
-        if (self._album_query and all(self._album_query)
-                and self._album_started != self._album_generation
-                and (self._album_worker is None or not self._album_worker.is_alive())):
-            generation=self._album_generation
-            artist,title=self._album_query
-            self._album_started=generation
-            results=self._album_results
-            def load():
-                results.put((generation,artwork.fetch(artist,title)))
-            self._album_worker=threading.Thread(target=load,daemon=True)
-            self._album_worker.start()
+                if station.get("sid") and str(sv.get("sid")).lower()!=str(station.get("sid")).lower():
+                    continue
+                merged_en=dict(ensemble, **{k:en[k] for k in ("eid","ecc") if en.get(k) is not None})
+                merged_sv=dict(station, **{k:sv[k] for k in ("sid","ecc") if sv.get(k) is not None})
+                if visuals.identity(merged_en,merged_sv):
+                    self.request_station_logo(filename,merged_en,merged_sv)
+                return
 
-    def album_decoded(self,*args):
-        if self._album_decode != self._album_generation:
+    def track_art(self,event):
+        if not self.in_ascolto: return
+        if event.get("ev")=="dls":
+            self['traffic'].setText('')
+        elif event.get("ev")=="dlplus":
+            traffic=artwork.traffic_from_event(event)
+            self['traffic'].setText((tr("Verkeer: %s") % traffic) if traffic else "")
+            if traffic and not any(t.get('type') in ('ITEM.ARTIST','ITEM.TITLE') for t in event.get('tags',[])):
+                return
+        track=artwork.track_from_event(event)
+        if track is None: return
+        if event.get("ev")=="dlplus":
+            self._dlplus_track=track
+        elif self._dlplus_track and track[:2]==self._dlplus_track[:2]:
+            # A DLS duplicate should never discard the more precise album title.
             return
-        ptr=self._album_pic.getData()
-        if ptr is not None and self['album'].instance is not None:
-            self['album'].instance.setPixmap(ptr)
-            self['album'].show()
+        if not all(track[:2]):
+            self._album.clear()
+            return
+        directory=self._album_dir
+        self._album.request(track,lambda:artwork.album_path(directory,track))
 
-    def album_close(self):
-        self._album_timer.stop()
-        self._album_generation+=1
+    def art_close(self):
         shutil.rmtree(self._album_dir,ignore_errors=True)
+
+    def logo(self):
+        # The independent station-logo slot is managed by VisualRequest.
+        # The slideshow slot is blank until genuine broadcast MOT art arrives.
+        self.slide_corrente=None
+        self["slide"].hide()
+
+    def slide_pronta(self, info=None):
+        if self.slide_corrente is not None:
+            super().slide_pronta(info)
 
     def setup_background(self):
         try: self['background'].instance.setScale(1)
@@ -410,6 +399,8 @@ class VanHunenPortableRadio(backend.PantaSatDAB):
         super().avvia(v)
         if self.in_ascolto:
             fj,e,s=v
+            self._playing_logo=(fj,e,s)
+            self.request_station_logo(fj,e,s)
             t=self.tp.get(fj,{}).get('transponder',{})
             self['titolo'].setText('van HUNEN DAB RADIO')
             self['satellite'].setText(sat_label(t.get('sat')))

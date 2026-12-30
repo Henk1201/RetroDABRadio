@@ -173,11 +173,20 @@ class Barre(object):
             if new == cur:
                 continue
             self.mostrate[k] = new
-            h = max(2, s(g["h"]) * new // 100)
+            if g.get("full_hd"):
+                # The van HUNEN screen uses actual desktop dimensions,
+                # rather than PantaSat's older discrete resolution factors.
+                from ..layout import xy
+                x, base = xy(g["x"] + k * g["step"], g["base"])
+                width, max_height = xy(g["w"], g["h"])
+            else:
+                x, base = s(g["x"] + k * g["step"]), s(g["base"])
+                width, max_height = s(g["w"]), s(g["h"])
+            h = max(2, max_height * new // 100)
             try:
                 w = self.sc["vu%d" % k].instance
-                w.resize(eSize(s(g["w"]), h))
-                w.move(ePoint(s(g["x"] + k * g["step"]), s(g["base"]) - h))
+                w.resize(eSize(width, h))
+                w.move(ePoint(x, base - h))
             except Exception:
                 pass
 

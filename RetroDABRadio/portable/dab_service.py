@@ -1559,12 +1559,15 @@ class Servizio(object):
             kbps = dict((sc, n * 8 // 24) for sc, n in rx.subch_bytes[key].items())   # byte ogni 24 ms
             svcs = []
             for name, sid, kind, sc, kb, prot in f.service_rows(kbps):
-                svcs.append({"name": name, "sid": "%04X" % sid, "kind": kind, "subch": sc, "kbps": kb, "prot": prot})
+                ecc = f.service_ecc.get(sid, f.ecc)
+                svcs.append({"name": name, "sid": "%04X" % sid, "kind": kind, "subch": sc, "kbps": kb, "prot": prot,
+                             "ecc": "%02X" % ecc if ecc is not None else None})
             ens.append({"dest": "%s:%d" % (ip, port), "pid": pid, "label": f.ens_label,
                         "eid": ("%04X" % f.eid) if f.eid is not None else None,
+                        "ecc": "%02X" % f.ecc if f.ecc is not None else None,
                         "frames": rx.frames[key], "fib_err": f.fib_err, "services": svcs})
-            firma.append((ip, port, pid, f.ens_label, tuple((s["name"], s["sid"], s["kind"], s["subch"], s["kbps"],
-                                                            s["prot"]) for s in svcs)))
+            firma.append((ip, port, pid, f.ens_label, f.eid, f.ecc, tuple((s["name"], s["sid"], s["kind"], s["subch"], s["kbps"],
+                                                            s["prot"], s["ecc"]) for s in svcs)))
         radio_ip = [(r["idx"], dst, r) for dst, r in rx.ipr.items() if r["ok"]]
         if radio_ip:                                      # radio AAC in MPE: un gruppo a parte
             svcs = []

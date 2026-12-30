@@ -1558,6 +1558,11 @@ class PantaSatDAB(Screen):
             except queue.Empty:
                 break
             tipo = ev.get("ev")
+            if tipo == "ensembles" and hasattr(self, "station_metadata"):
+                try:
+                    self.station_metadata(ev)
+                except Exception as error:
+                    log("station metadata: %s" % error)
             if tipo == "dls":
                 self["text"].setText(ev.get("text") or "")
                 if hasattr(self, "track_art"):

@@ -1,6 +1,6 @@
 # Building RetroDABRadio
 
-The `RetroDABRadio/` directory is the unpacked source tree of the 2.5.6 test candidate. The IPK and source ZIP in Releases are conveniences, not build inputs.
+The `RetroDABRadio/` directory is the unpacked source tree of the 2.5.8 test candidate. The IPK and source ZIP in Releases are conveniences, not build inputs.
 
 ## OpenPLi / OpenEmbedded
 
@@ -24,8 +24,8 @@ Install GNU gettext (for `msgfmt`), Python 3, tar and ar on the build host.
 Run `python3 packaging/build_ipk.py` to build the universal IPK from this source.
 The OpenPLi recipe uses `gettext-native` and runs `msgfmt --check` for each PO.
 For this singular-only catalog set, an offline alternative for the standalone
-build is CPython's official `Tools/i18n/msgfmt.py`:
-`python3 packaging/build_ipk.py --python-msgfmt /path/to/msgfmt.py`.
+build is the bundled singular-only compiler or CPython's official `Tools/i18n/msgfmt.py`:
+`python3 packaging/build_ipk.py --python-msgfmt po/compile_singular.py`.
 This alternative does not perform GNU's full `--check` validation; use GNU
 gettext for normal builds and future plural translations.
 No mutable configuration files are included in the package manifest.
@@ -51,7 +51,7 @@ Refresh the template when source messages change (GNU gettext):
 ```sh
 find RetroDABRadio -name '*.py' -print | sort | xargs xgettext \
   --language=Python --from-code=UTF-8 --keyword=tr --keyword=N_ \
-  --package-name=RetroDABRadio --package-version=2.5.6 \
+  --package-name=RetroDABRadio --package-version=2.5.8 \
   --output=po/RetroDABRadio.pot
 for f in po/*.po; do msgmerge --update --backup=none "$f" po/RetroDABRadio.pot; done
 ```

@@ -1,10 +1,10 @@
 Package: enigma2-plugin-extensions-retrodabradio
-Version: 2.5.6-r0
+Version: 2.5.8-r0
 Section: extra
 Priority: optional
 Architecture: all
 Maintainer: van HUNEN (RetroDABRadio; PantaSat reception engine)
-Description: van HUNEN DAB Radio 2.5.6 Universal - OpenPLi and OpenATV satellite DAB+ radio
+Description: van HUNEN DAB Radio 2.5.8 Universal - OpenPLi and OpenATV satellite DAB+ radio
 Installed-Size: 3100
 Depends: faad2
 Recommends: python3-pygobject

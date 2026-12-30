@@ -13,8 +13,8 @@ def build(destination, python_msgfmt=None):
             raise SystemExit("GNU msgfmt is required; install gettext on the build host.")
         command = [tool, "--check"]
     else:
-        # Official CPython helper, explicitly requested for singular-only
-        # catalogs when the GNU tools are not installed on the build host.
+        # Singular-only compiler (CPython helper or bundled compile_singular.py),
+        # explicitly requested when GNU tools are not installed on the build host.
         command = [sys.executable, str(python_msgfmt)]
     for po in sorted(Path(__file__).resolve().parent.glob("*.po")):
         if python_msgfmt is not None and any(

@@ -16,8 +16,13 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from enigma import ePicLoad
 from .satellites import ref_satellite
-from . import online_lists, bouquet_tree, native_bouquets
+from . import online_lists, bouquet_tree, native_bouquets, visuals
+from .visual_widgets import VisualRequest, create_logo_list, refresh_logo_list
+from .portable import artwork
+import tempfile
+import shutil
 from .layout import scaled, xy
+from .radio_skin import native_skin, NATIVE_ART, NATIVE_LOGO, box_size
 
 class RadioBlackScreen(Screen):
     # Zwarte overlay: audio blijft spelen. OK, rood of EXIT sluit deze overlay.
@@ -32,23 +37,8 @@ class RadioBlackScreen(Screen):
             {'ok': self.close, 'cancel': self.close, 'red': self.close}, -1)
 
 class RetroDABRadio(Screen):
-    skin = """<screen name="RetroDABRadio" position="0,0" size="1920,1080" title="van HUNEN DAB Radio" flags="wfNoBorder" backgroundColor="#090909">
-    <widget name="background" position="0,0" size="1920,1080" zPosition="-1" />
-    <widget name="header" position="1180,160" size="620,60" font="Regular;38" foregroundColor="#f6d495" backgroundColor="#14262d" transparent="1" />
-    <widget name="satellite" position="1220,232" size="565,52" font="Regular;32" foregroundColor="#f6d495" backgroundColor="#14262d" transparent="1" />
-    <widget name="frequency" position="1220,283" size="565,44" font="Regular;30" foregroundColor="#f6d495" backgroundColor="#14262d" transparent="1" />
-    <widget name="package" position="1220,285" size="565,48" font="Regular;30" foregroundColor="#e4f8e7" backgroundColor="#14262d" transparent="1" />
-    <widget name="station" position="1180,245" size="620,90" font="Regular;46" foregroundColor="#e4f8e7" backgroundColor="#14262d" transparent="1" />
-    <widget name="info" position="1410,350" size="390,100" font="Regular;30" foregroundColor="#e4c67f" backgroundColor="#14262d" transparent="1" />
-    <widget name="list" position="1130,465" size="660,415" scrollbarMode="showOnDemand" font="Regular;36" itemHeight="54" backgroundColor="#14262d" foregroundColor="#f7e7c3" />
-    <widget name="art" position="1180,330" size="190,190" zPosition="2" alphatest="on" />
-    <widget name="redlabel" position="25,18" size="390,65" font="Regular;37" foregroundColor="#ff7777" backgroundColor="#000000" transparent="1" />
-    <widget name="greenlabel" position="420,18" size="280,65" font="Regular;37" foregroundColor="#65ec76" backgroundColor="#000000" transparent="1" />
-    <widget name="yellowlabel" position="710,18" size="330,65" font="Regular;37" foregroundColor="#ffe45c" backgroundColor="#000000" transparent="1" />
-    <widget name="bluelabel" position="1060,18" size="840,65" font="Regular;37" foregroundColor="#71bfff" backgroundColor="#000000" transparent="1" />
-    </screen>"""
     def __init__(self, session):
-        self.skin = scaled(type(self).skin)
+        self.skin = native_skin()
         Screen.__init__(self, session)
         self.session=session
         self.old_service=session.nav.getCurrentlyPlayingServiceReference()
@@ -62,26 +52,23 @@ class RetroDABRadio(Screen):
         self['station']=Label(tr('Kies een DAB-zender'))
         self['info']=Label(tr('DAB-zenders laden...'))
         self['art']=Pixmap()
+        self['station_logo']=Pixmap()
         self['redlabel']=Label(tr('● Scherm zwart'))
         self['greenlabel']=Label(tr('● Zoeken'))
         self['yellowlabel']=Label(tr('● Pakketten'))
         self['bluelabel']=Label(tr('● Vernieuwen  |  0: Model'))
-        self['list']=MenuList([])
+        self['list']=create_logo_list(self.row_logo,height=50,width=610)
         if hasattr(self['list'], 'onSelectionChanged'):
             self['list'].onSelectionChanged.append(self.selectionSatellite)
         self['actions']=ActionMap(['OkCancelActions','ColorActions','NumberActions'],{'0':self.toggleModel,'ok':self.play,'cancel':self.closeRadio,'blue':self.refresh,'yellow':self.nextBouquet,'green':self.scanDAB,'red':self.blackScreen},-1)
         self.radio_model = 1
-        self.art_size = 285
         self.bouquet_index = -1
         self.bouquet_data = []
         self.playing_name = ''
-        self.art_query = None
-        self.art_result = None
-        self.art_lock = threading.Lock()
-        self.art_timer = eTimer()
-        self.art_timer.callback.append(self.checkArtwork)
-        self.picload = ePicLoad()
-        self.picload.PictureData.get().append(self.artDecoded)
+        self.art_dir=tempfile.mkdtemp(prefix="vhretrodab-native-art-")
+        self.art_request=VisualRequest(self,'art',lambda:box_size(NATIVE_ART))
+        self.logo_request=VisualRequest(self,'station_logo',lambda:box_size(NATIVE_LOGO),self.refresh_logo_rows)
+        self.playing_reference=None
         self.idle_timer = eTimer()
         self.idle_timer.callback.append(self.blackScreen)
         self.onShown.append(self.resetIdle)
@@ -94,7 +81,6 @@ class RetroDABRadio(Screen):
         from enigma import loadPNG
         self.setRadioBackground()
         self.refresh()
-        self.art_timer.start(1000, True)
         self["bluelabel"].setText(tr("● Vernieuwen | DAB-lijst controleren..."))
         online_lists.start(self, self.online_finished, native=True)
 
@@ -112,36 +98,7 @@ class RetroDABRadio(Screen):
         try: self['background'].instance.setScale(1)
         except Exception: pass
         self['background'].instance.setPixmap(loadPNG(path))
-        self.arrangeModel()
-
-    def arrangeModel(self):
-        from enigma import ePoint, eSize
-        if self.radio_model:
-            coords = {
-                'header': (1220, 164, 565, 46),
-                'satellite': (1220, 232, 565, 50),
-                'frequency': (1220, 283, 565, 44),
-                'package': (1220, 328, 565, 44),
-                'station': (1220, 374, 565, 76),
-                'info': (1410, 450, 375, 143),
-                'art': (1220, 450, 140, 140),
-                'list': (1220, 610, 565, 344),
-            }
-        else:
-            coords = {
-                'header': (125, 145, 920, 55),
-                'satellite': (135, 205, 920, 48),
-                'frequency': (135, 252, 920, 42),
-                'package': (135, 297, 920, 42),
-                'station': (135, 342, 850, 82),
-                'info': (140, 500, 500, 170),
-                'art': (680, 430, 285, 285),
-                'list': (1190, 235, 585, 640),
-            }
-        for key, (x, y, w, h) in coords.items():
-            self[key].instance.move(ePoint(*xy(x, y)))
-            self[key].instance.resize(eSize(*xy(w, h)))
-        self.art_size = xy(140 if self.radio_model else 285,0)[0]
+        # Both surrounding colour themes share exactly the same geometry.
 
     def toggleModel(self):
         self.resetIdle()
@@ -160,76 +117,21 @@ class RetroDABRadio(Screen):
     def blackClosed(self, *args):
         self.resetIdle()
 
-    def artDecoded(self, *args):
-        try:
-            ptr = self.picload.getData()
-            if ptr is not None:
-                self['art'].instance.setPixmap(ptr)
-                self['art'].show()
-        except Exception as error:
-            print('[RetroDAB] afbeelding:', error)
+    def refresh_logo_rows(self):
+        refresh_logo_list(self['list'])
 
-    def checkArtwork(self):
-        with self.art_lock:
-            result = self.art_result
-            self.art_result = None
-        if result is not None:
-            query, path = result
-            if query == self.art_query and path and os.path.isfile(path):
-                try:
-                    self.picload.setPara((self.art_size, self.art_size, 1, 1, False, 1, '#00000000'))
-                    self.picload.startDecode(path)
-                except Exception as error:
-                    print('[RetroDAB] decode:', error)
-        self.art_timer.start(1000, True)
+    def row_logo(self,row):
+        if len(row)<2 or not hasattr(row[1],"toString"): return None
+        ref=row[1].toString()
+        return visuals.local_logo(visuals.native_key(ref),ref=ref)
 
-    def artworkWorker(self, query, artist, title, station):
-        path = None
-        try:
-            # iTunes geeft een bijpassende albumhoes, als die bestaat.
-            if artist and title:
-                url = 'https://itunes.apple.com/search?' + urlencode({
-                    'term': artist + ' ' + title, 'entity': 'song', 'limit': 8})
-                req = Request(url, headers={'User-Agent': 'RetroDABRadio/0.7'})
-                with urlopen(req, timeout=7) as response:
-                    data = json.loads(response.read(160000).decode('utf-8'))
-                for item in data.get('results', []):
-                    if artist.lower().strip() in item.get('artistName','').lower() and title.lower().strip() in item.get('trackName','').lower():
-                        art_url = item.get('artworkUrl100','').replace('100x100bb', '300x300bb')
-                        if art_url.startswith('https://'):
-                            path = self.fetchArtwork(art_url)
-                            break
-            # Als geen passende albumhoes is gevonden, geen onjuist plaatje tonen.
-        except Exception as error:
-            print('[RetroDAB] album zoeken:', error)
-        with self.art_lock:
-            self.art_result = (query, path)
-
-    def fetchArtwork(self, url):
-        try:
-            req = Request(url, headers={'User-Agent':'RetroDABRadio/0.7'})
-            with urlopen(req, timeout=7) as response:
-                data = response.read(400000)
-            if data[:3] != b'\xff\xd8\xff':
-                return None
-            path = '/tmp/retrodab_album.jpg'
-            # Schrijf atomair; afbeelding wordt pas daarna geladen.
-            temp = path + '.tmp'
-            with open(temp, 'wb') as f:
-                f.write(data)
-            os.rename(temp, path)
-            return path
-        except Exception:
-            return None
-
-    def updateArtwork(self, artist, title):
-        query = (self.playing_name, artist, title)
-        if query == self.art_query:
+    def updateArtwork(self,artist,title,album=""):
+        if not artist or not title:
+            self.art_request.clear()
             return
-        self.art_query = query
-        self['art'].hide()
-        if artist and title:
-            threading.Thread(target=self.artworkWorker, args=(query, artist, title, self.playing_name), daemon=True).start()
+        track=(artist,title,album)
+        directory=self.art_dir
+        self.art_request.request((self.playing_reference,track),lambda:artwork.album_path(directory,track))
 
     def refresh(self):
         self.resetIdle()
@@ -406,6 +308,10 @@ class RetroDABRadio(Screen):
         self['frequency'].setText(native_bouquets.frequency_text(self.frequency_keys.get(ref.toString())))
         self.session.nav.playService(ref)
         self.playing_name = name
+        self.playing_reference=ref.toString()
+        reference=self.playing_reference
+        freq=self.frequency_keys.get(reference)
+        self.logo_request.request(reference,lambda:visuals.native_lookup(reference,name,freq))
         self['station'].setText(name)
         self['info'].setText(tr('Radiotekst wordt opgehaald...'))
         self.updateArtwork('', '')
@@ -419,6 +325,7 @@ class RetroDABRadio(Screen):
             parts = []
             artist = ''
             title = ''
+            album = ''
             if info:
                 for field in ('sTagArtist', 'sTagTitle', 'sTagAlbum'):
                     code = getattr(iServiceInformation, field, None)
@@ -428,15 +335,16 @@ class RetroDABRadio(Screen):
                             parts.append(value)
                             if field == 'sTagArtist': artist = value
                             if field == 'sTagTitle': title = value
+                            if field == 'sTagAlbum': album = value
             self['info'].setText('\n'.join(parts)[:180] if parts else tr('DAB+ satellietradio  |  ') + self.playing_name[:35])
-            self.updateArtwork(artist, title)
+            self.updateArtwork(artist, title, album)
         except Exception:
             self['info'].setText(tr('DAB+ satellietradio'))
         self.metadata_timer.start(4000, True)
 
     def stopTimer(self):
         self.metadata_timer.stop()
-        self.art_timer.stop()
+        shutil.rmtree(self.art_dir,ignore_errors=True)
         self.idle_timer.stop()
 
     def closeRadio(self):

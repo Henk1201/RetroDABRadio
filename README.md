@@ -4,7 +4,46 @@
 
 Welcome! This project aims to make satellite DAB/DAB+ reception accessible on Enigma2 receivers, including OpenPLi and OpenATV. Everyone can help, including listeners without programming experience.
 
-## Version 2.5.6 (OpenPLi test candidate)
+## Version 2.5.8 (OpenPLi / OpenATV test candidate)
+
+- New original van HUNEN black radio cabinet, independently generated from the
+  user-supplied reference photograph; no older Metrix-style radio image is
+  included in the new package. See [design/README.md](design/README.md).
+- Shared HD/FHD/UHD geometry: album cover, station logo and portable MOT slideshow
+  have separate non-overlapping display slots, with the station logo above the
+  album cover and the real PCM meter below. Native playback has no synthetic meter.
+  Original image aspect ratios are preserved by the Enigma2 decoder.
+- Track text next to the artwork; traffic and status remain separately readable.
+- The portable slideshow slot stays empty until the broadcaster supplies MOT art.
+- Native key 0 changes the surrounding colour theme, without moving artwork.
+- Reception, tuning, audio, stored settings and all eight translations unchanged.
+- Host-side tests cover skin layout and static package checks; actual receiver
+  display and reception tests are still required.
+
+## Version 2.5.7 (OpenPLi / OpenATV test candidate)
+
+- Station logos separate from album artwork and broadcast MOT slideshow.
+- Portable DAB: cached or manual service logos, or RadioDNS SPI when the
+  broadcaster publishes an exact DAB bearer match.
+- Native DAB: existing Enigma2 picons or a unique locally scanned service
+  match on the same transponder; audio and native tuning are unchanged.
+- DL+ traffic text displayed when transmitted as INFO.TRAFFIC by the feed.
+  This is not a DAB TA interruption or TPEG decoder.
+- Album artwork lookup matches artist and title and, when provided, album.
+  All Internet image requests run outside the GUI. No audio is downloaded.
+- Eight editable gettext translations and existing station data retained.
+
+Manual logos: place PNG or JPG images in
+`/etc/enigma2/RetroDABRadio/logos/` named `<eid>_<sid>.png` (four lowercase
+hexadecimal digits per ID), for example `1234_abcd.png`.
+To disable new online image lookups, create the empty file
+`/etc/enigma2/RetroDABRadio/artwork-offline` and reopen the player.
+Delete that file to re-enable lookups. Existing cached logos remain available.
+Not every broadcaster provides a logo or traffic metadata. Direct SPI packet
+carousel decoding and TPEG/automatic traffic switching are not implemented.
+Receiver tests are still required for the new version.
+
+## Version 2.5.6 (gettext migration)
 
 Translations now use GNU gettext. The eight editable catalogs and template
 are in [po/](po/). OpenPLi's build compiles them to standard MO files. The
@@ -54,7 +93,7 @@ Please include receiver model, Enigma2 image/version, plugin version, satellite 
 
 ## Nederlands
 
-Welkom bij het van HUNEN DAB Radio-project! We willen samen met satellietliefhebbers DAB+ via satelliet beter laten werken op Enigma2, OpenPLi en OpenATV. De broncode op main bevat de 2.5.6-testversie voor OpenPLi, inclusief standaard gettext-vertalingen. De vorige publieke download is 2.5.4. De opstartfout op OpenPLi 10 is verholpen op de geteste GigaBlue Quad 4K Pro.
+Welkom bij het van HUNEN DAB Radio-project! We willen samen met satellietliefhebbers DAB+ via satelliet beter laten werken op Enigma2, OpenPLi en OpenATV. Versie 2.5.8 is een testversie met een eigen zwart van HUNEN-radiodesign. Versie 2.5.7 introduceerde de testversie voor OpenPLi en OpenATV met zenderlogo’s, albumhoezen en ontvangen DL+-verkeersinformatie, inclusief standaard gettext-vertalingen. De vorige publieke download is 2.5.4. De opstartfout op OpenPLi 10 is verholpen op de geteste GigaBlue Quad 4K Pro.
 
 Iedereen mag een [melding plaatsen](https://github.com/Henk1201/RetroDABRadio/issues/new): ontvangsttests, fouten, nieuwe frequenties, vertalingen en ideeën zijn welkom. Vermeld je ontvangermodel, softwareversie en de exacte afstemgegevens. Deel geen wachtwoorden of privégegevens.
 

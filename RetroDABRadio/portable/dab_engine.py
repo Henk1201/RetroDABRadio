@@ -324,6 +324,8 @@ class FicDecoder(object):
 
     def __init__(self):
         self.eid = None
+        self.ecc = None
+        self.service_ecc = {}
         self.ens_label = ""
         self.services = {}        # sid -> {label, comps: [(ascty, subch)]}
         self.subch = {}           # subch -> {start, form, size, prot}
@@ -363,7 +365,29 @@ class FicDecoder(object):
         ext = b[0] & 31
         x = b[1:]
         if ext == 0 and len(x) >= 2:                      # 0/0: identificativo dell'ensemble
-            self.eid = int.from_bytes(x[0:2], "big")
+            eid = int.from_bytes(x[0:2], "big")
+            if self.eid is not None and eid != self.eid:
+                self.ecc = None
+                self.service_ecc.clear()
+            self.eid = eid
+        elif ext == 9 and not (b[0] & 0xC0) and len(x) >= 3:
+            # FIG 0/9: ECC of the current ensemble; optional per-service ECC.
+            # Read-only metadata; the audio pipeline never uses these fields.
+            if self.ecc is not None and self.ecc != x[1]:
+                self.service_ecc.clear()
+            self.ecc = x[1]
+            if (x[0] & 0x80) and not pd:
+                j = 3
+                while j + 2 <= len(x):
+                    count = x[j] >> 6
+                    ecc = x[j + 1]
+                    j += 2
+                    if j + 2 * count > len(x):
+                        break
+                    for k in range(count):
+                        sid = int.from_bytes(x[j:j+2], "big")
+                        self.service_ecc[sid] = ecc
+                        j += 2
         elif ext == 1:                                    # 0/1: organizzazione dei sottocanali
             j = 0
             while j + 3 <= len(x):

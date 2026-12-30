@@ -148,12 +148,12 @@ for en in el["list"]:
     radio = []
     for s in en.get("services", []):
         r = {"name": s.get("name") or ("SId %s" % s.get("sid")), "sid": s.get("sid"), "subch": s.get("subch"),
-             "kind": s.get("kind"), "kbps": s.get("kbps"), "prot": s.get("prot")}
+             "kind": s.get("kind"), "kbps": s.get("kbps"), "prot": s.get("prot"), "ecc": s.get("ecc")}
         if r["subch"] is None:
             continue                                      # senza sottocanale non si puo' ascoltare
         radio.append(r)
     voce = {"dest": en.get("dest"), "pid": en.get("pid") or pid, "label": en.get("label"),
-            "eid": en.get("eid"), "services": radio}
+            "eid": en.get("eid"), "ecc": en.get("ecc"), "services": radio}
     if globals().get("via_ponte"):
         voce["via"] = "ts"                                # DVB-NET non riceve: ascolto col ponte
     if voce["pid"] in eti_modi:
