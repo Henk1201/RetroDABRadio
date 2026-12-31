@@ -32,8 +32,9 @@ def skin():
     return portable_skin(vista.NBAR)
 
 class VanHunenPortableRadio(backend.PantaSatDAB):
-    def __init__(self,session,native_manual=False,start_key=None,start_west5=False):
+    def __init__(self,session,native_manual=False,start_key=None,start_west5=False,start_preset=None):
         self.native_manual=native_manual
+        self.start_preset=start_preset
         self.start_key=start_key
         self.start_west5=start_west5
         self.skin = skin()
@@ -333,7 +334,9 @@ class VanHunenPortableRadio(backend.PantaSatDAB):
         from .manual_screen import ManualDABScan
         key=self.start_key
         position=key[0] if key else None
-        preset={}
+        preset=self.start_preset or {}
+        if preset:
+            position=preset['orb']
         if key and key[1]:
             try:
                 paths=[backend.online_lists.NATIVE,backend.online_lists.PACKAGED,backend.online_lists.CACHE]
@@ -428,12 +431,16 @@ class VanHunenPortableRadio(backend.PantaSatDAB):
                   (tr("5° West – Franse en Italiaanse DAB-pakketten"), "west5"),
                   (tr("28,2° Oost – Britse DAB-pakketten"), "astra28"),
                   (tr("Handmatig satelliet / frequentie / PID invoeren"), "manual"),
-                  (tr("Huidige transponder: PID handmatig"), "current")])
+                  (tr("Huidige transponder: PID handmatig"), "current"),
+                  ("KingOfSat · DAB", "kos")])
 
     def scan_kind(self,choice):
         if not choice or self.recording():
             return
-        if choice[1]=="all":
+        if choice[1]=="kos":
+            from ..kingofsat_ui import menu
+            menu(self, self.kingofsat_scan)
+        elif choice[1]=="all":
             self.scan_all()
         elif choice[1]=="known":
             self.scan_known()
@@ -467,6 +474,12 @@ class VanHunenPortableRadio(backend.PantaSatDAB):
             except Exception:
                 pass
             self.session.openWithCallback(self.manual_result,ManualDABScan,self.available_sats,position,preset)
+
+    def kingofsat_scan(self, row):
+        if self.recording() or self.ps is not None or self.pending_scan or self.batch_active:
+            return
+        from .manual_screen import ManualDABScan
+        self.session.openWithCallback(self.manual_result, ManualDABScan, self.available_sats, row["orb"], row)
 
     def astra28_menu(self):
         if self.recording() or self.ps is not None or self.pending_scan or self.attesa:

@@ -1,6 +1,6 @@
 # Building RetroDABRadio
 
-The `RetroDABRadio/` directory is the unpacked source tree of the 2.5.8 test candidate. The IPK and source ZIP in Releases are conveniences, not build inputs.
+The `RetroDABRadio/` directory is the unpacked source tree of the 2.5.9 test candidate. The IPK and source ZIP in Releases are conveniences, not build inputs.
 
 ## OpenPLi / OpenEmbedded
 
@@ -51,7 +51,7 @@ Refresh the template when source messages change (GNU gettext):
 ```sh
 find RetroDABRadio -name '*.py' -print | sort | xargs xgettext \
   --language=Python --from-code=UTF-8 --keyword=tr --keyword=N_ \
-  --package-name=RetroDABRadio --package-version=2.5.8 \
+  --package-name=RetroDABRadio --package-version=2.5.9 \
   --output=po/RetroDABRadio.pot
 for f in po/*.po; do msgmerge --update --backup=none "$f" po/RetroDABRadio.pot; done
 ```
