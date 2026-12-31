@@ -2,7 +2,7 @@
 # Template for community translators.
 msgid ""
 msgstr ""
-"Project-Id-Version: RetroDABRadio 2.5.8\n"
+"Project-Id-Version: RetroDABRadio 2.5.9\n"
 "Report-Msgid-Bugs-To: https://github.com/Henk1201/RetroDABRadio/issues\n"
 "POT-Creation-Date: 2026-12-29 12:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -766,4 +766,16 @@ msgstr ""
 #: RetroDABRadio/portable/radio.py
 #, python-format
 msgid "Verkeer: %s"
+msgstr ""
+
+#: RetroDABRadio/kingofsat_ui.py
+msgid "KingOfSat dagelijks automatisch raadplegen? Activeer alleen als dit gebruik is toegestaan."
+msgstr ""
+
+#: RetroDABRadio/kingofsat_ui.py
+msgid "KingOfSat uitschakelen"
+msgstr ""
+
+#: RetroDABRadio/kingofsat_ui.py
+msgid "KingOfSat inschakelen"
 msgstr ""

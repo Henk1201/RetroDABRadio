@@ -42,7 +42,7 @@ SLIDES = "/tmp/vhretrodab_slides"                           # immagini dello sli
 import sys as _sys
 if QUI not in _sys.path:
     _sys.path.insert(0, QUI)
-from .. import online_lists
+from .. import online_lists, kingofsat
 from . import manual_tuning
 from . import vista                                              # grafica delle schermate e barre (vista.py)
 SLIDE_W, SLIDE_H = vista.SLIDE_W, vista.SLIDE_H           # immagine grande nella schermata nuova
@@ -84,7 +84,7 @@ def prepara_frequenze(forza=False):
         fatto = os.path.getmtime(FREQUENZE)
         sorgenti = max(os.path.getmtime(n) for n in (os.path.join(QUI, "transponder_dab.txt"),
                        os.path.join(QUI, "radio_ip.txt"), os.path.join(QUI, "canali_dab.py"),
-                       online_lists.CACHE, manual_tuning.PATH) if os.path.exists(n))
+                       online_lists.CACHE, kingofsat.CACHE, kingofsat.SETTING, manual_tuning.PATH) if os.path.exists(n))
         if not forza and fatto >= sorgenti:
             return
     except (OSError, ValueError):

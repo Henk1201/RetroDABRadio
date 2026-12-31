@@ -22,7 +22,7 @@ class ManualDABScan(Screen, ConfigListScreen):
         self.skin=scaled(type(self).skin.replace("Handmatig DAB+ zoeken", tr("Handmatig DAB+ zoeken")))
         Screen.__init__(self,session)
         positions=set(positions or ())
-        choices=[(str(p),orbital_label(p)) for p in sorted(positions or set(NAMES))]
+        choices=[(str(p),orbital_label(p)) for p in sorted(positions or (set(NAMES) | ({selected} if selected is not None else set())))]
         if not positions:
             choices.append(("custom",tr("Andere satelliet (positie invullen)")))
         preset=preset or {}

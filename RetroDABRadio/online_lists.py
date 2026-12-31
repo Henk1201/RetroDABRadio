@@ -120,38 +120,57 @@ def native_update(data, date):
     return tr("native DAB-lijst bijgewerkt")
 
 
-def fetch(native=False):
-    with LOCK:
+def fetch_openatv(native=False):
+    try:
+        req = Request(URL, headers={"User-Agent": "vanHUNEN-RetroDABRadio/2.5.9"})
+        with urlopen(req, timeout=8) as response:
+            data = response.read(LIMIT + 1)
+        date, rows = parse(data)
+        old = b""
         try:
-            req = Request(URL, headers={"User-Agent": "vanHUNEN-RetroDABRadio/2.5.8"})
-            with urlopen(req, timeout=8) as response:
-                data = response.read(LIMIT + 1)
-            date, rows = parse(data)
+            old = read(CACHE)
+            olddate, _ = parse(old)
+            if olddate > date:
+                raise ValueError("Downloaded list older than saved list")
+        except (OSError, ET.ParseError, KeyError):
             old = b""
+        except ValueError:
+            # A corrupt cache can be replaced; an actually newer cache cannot.
             try:
-                old = read(CACHE)
                 olddate, _ = parse(old)
-                if olddate > date:
-                    raise ValueError("Downloaded list older than saved list")
-            except (OSError, ET.ParseError, KeyError):
+            except (ValueError, KeyError, ET.ParseError):
                 old = b""
-            except ValueError:
-                # A corrupt cache can be replaced; an actually newer cache cannot.
+            else:
+                if olddate > date:
+                    raise
+        changed = old != data
+        if changed:
+            atomic(CACHE, data)
+        status = native_update(data, date) if native else (tr("%d online transponders (%s)") % (len(rows), date))
+        return True, changed, status
+    except Exception as exc:
+        print("[RetroDABRadio] Online update: %s" % exc)
+        return False, False, tr("Offline: bestaande lijst behouden")
+
+
+def fetch(native=False):
+    from . import kingofsat
+    with LOCK:
+        kos_ok, kos_changed = kingofsat.refresh()
+        ok, changed, status = fetch_openatv(native)
+        if kingofsat.enabled():
+            count = len(kingofsat.load())
+            if count:
                 try:
-                    olddate, _ = parse(old)
-                except (ValueError, KeyError, ET.ParseError):
-                    old = b""
-                else:
-                    if olddate > date:
-                        raise
-            changed = old != data
-            if changed:
-                atomic(CACHE, data)
-            status = native_update(data, date) if native else (tr("%d online transponders (%s)") % (len(rows), date))
-            return True, changed, status
-        except Exception as exc:
-            print("[RetroDABRadio] Online update: %s" % exc)
-            return False, False, tr("Offline: bestaande lijst behouden")
+                    date, _ = parse(read(kingofsat.CACHE))
+                except (OSError, ValueError, KeyError, ET.ParseError):
+                    date = "DAB"
+                status = "KingOfSat: " + (tr("%d online transponders (%s)") % (count, date))
+                if not kos_ok:
+                    status = "KingOfSat: " + tr("Offline: bestaande lijst behouden")
+            else:
+                status = "KingOfSat: " + tr("Offline: bestaande lijst behouden") + " | " + status
+        return ok or kos_ok, changed or kos_changed, status
 
 
 def merge(rows, path=None):
@@ -159,17 +178,11 @@ def merge(rows, path=None):
     try:
         _, online = parse(read(path or CACHE))
     except (OSError, ValueError, KeyError, ET.ParseError):
-        return rows
-    result = list(rows)
-    for new in online:
-        matches = [(abs(old["khz"] - new["khz"]), i) for i, old in enumerate(result)
-                   if old["orb"] == new["orb"] and old["pol"] == new["pol"]
-                   and old["isi"] == new["isi"] and abs(old["khz"] - new["khz"]) <= 4000]
-        if matches:
-            _, i = min(matches)
-            result[i] = new
-        else:
-            result.append(new)
+        online = []
+    from . import kingofsat
+    result = kingofsat.merge(rows, online)
+    if path is None:
+        result = kingofsat.merge(result, kingofsat.load())
     return sorted(result, key=lambda x: ((x["orb"] + 1800) % 3600 - 1800, x["khz"], x["isi"]))
 
 

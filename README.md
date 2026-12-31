@@ -4,6 +4,34 @@
 
 Welcome! This project aims to make satellite DAB/DAB+ reception accessible on Enigma2 receivers, including OpenPLi and OpenATV. Everyone can help, including listeners without programming experience.
 
+## Version 2.5.9 — KingOfSat all-position test candidate
+
+- Optional KingOfSat DAB tuning source ([public DAB page](https://en.kingofsat.net/dab)),
+  without a fixed satellite whitelist: every compatible listed eastern/western
+  orbital position is eligible. The portable scanner only batch-scans satellites
+  configured in the receiver.
+- Green → KingOfSat · DAB → Enable KingOfSat, then reopen the radio. Activate
+  only if the intended automated use is permitted by KingOfSat. The adapter
+  checks robots.txt, tries at most once per 24 hours when the radio is opened,
+  and saves validated technical tuning facts locally. It does not redistribute
+  the page, station listings or graphics. The source is off by default.
+- KingOfSat tuning facts take priority for unambiguous matches; existing local
+  tuning and OpenATV data are retained as fallback, and user-entered presets
+  still win. A failed fetch never replaces a working cache. Unsupported
+  decoder/modulation or ambiguous MIS/PLS entries are skipped; no guessed ISI.
+- OpenPLi/portable: new compatible transponders enter the existing frequency
+  and all-configured-satellites scan workflow. Actual broadcast scans discover
+  stations and build bouquets. Existing scan files are not proactively deleted.
+- OpenATV/native: Green → KingOfSat · DAB opens the verified frequency picker
+  and portable manual scanner. The native OpenATV automatic scanner still
+  uses its own DAB XML; KingOfSat cannot always supply the native parent
+  service identifiers needed by that format. Those values are not guessed.
+- User settings and caches are in `/etc/enigma2/RetroDABRadio/`. Disable the
+  optional source from the same menu and reopen the app.
+- Source permission for repeated automated use has not been independently
+  confirmed. Tests use synthetic HTML fixtures based on observed table structure.
+  Live network retrieval and receiver operation require practical validation.
+
 ## Version 2.5.8 (OpenPLi / OpenATV test candidate)
 
 - New original van HUNEN black radio cabinet, independently generated from the

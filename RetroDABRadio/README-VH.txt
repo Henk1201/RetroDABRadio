@@ -1,3 +1,13 @@
+van HUNEN DAB Radio 2.5.9 — TESTVERSIE
+Nieuw: KingOfSat-frequenties voor alle satellietposities, als optionele bron.
+GROEN → KingOfSat · DAB → KingOfSat inschakelen; heropen de radio.
+Alleen inschakelen als geautomatiseerde raadpleging is toegestaan.
+Controle maximaal eenmaal per 24 uur bij het openen; OpenATV/lokale lijst als reserve.
+OpenPLi: alle ingestelde satellieten zoeken; OpenATV: KingOfSat-keuzelijst
+voor de draagbare handmatige scanner, ingebouwde automatische scanner ongewijzigd.
+Geen fictieve MIS/PLS, geen meegeleverde KingOfSat-database.
+Ontvangst en live download nog op de ontvanger testen.
+
 van HUNEN DAB Radio 2.5.6-r0 Universal — TESTVERSIE
 =========================================
 Gebaseerd op RetroDABRadio 1.3; ontwerp/model 2 standaard.

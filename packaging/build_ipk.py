@@ -14,7 +14,7 @@ parser.add_argument("--python-msgfmt", type=Path,
 args = parser.parse_args()
 output = args.output.resolve()
 output.mkdir(parents=True, exist_ok=True)
-name = "enigma2-plugin-extensions-retrodabradio_2.5.8-r0_all.ipk"
+name = "enigma2-plugin-extensions-retrodabradio_2.5.9-r0_all.ipk"
 with tempfile.TemporaryDirectory() as tmp:
     stage = Path(tmp)
     data = stage / "data"

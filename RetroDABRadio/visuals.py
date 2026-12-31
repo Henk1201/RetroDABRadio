@@ -21,7 +21,7 @@ OFFLINE = os.path.join(DATA_DIR, "artwork-offline")
 MAX_IMAGE = 750000
 MAX_XML = 2000000
 MAX_CACHE = 250
-UA = "RetroDABRadio/2.5.8"
+UA = "RetroDABRadio/2.5.9"
 HEX4 = re.compile(r"[0-9a-f]{4}")
 HOST = re.compile(r"(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", re.I)
 

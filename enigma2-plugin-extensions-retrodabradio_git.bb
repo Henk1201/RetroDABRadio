@@ -10,8 +10,8 @@ inherit allarch gitpkgv
 
 SRC_URI = "git://github.com/Henk1201/RetroDABRadio.git;protocol=https;branch=main"
 SRCREV = "${AUTOREV}"
-PV = "2.5.8+git${SRCPV}"
-PKGV = "2.5.8+git${GITPKGV}"
+PV = "2.5.9+git${SRCPV}"
+PKGV = "2.5.9+git${GITPKGV}"
 
 # Newer BitBake releases unpack into UNPACKDIR, rather than WORKDIR.
 S = "${@d.getVar('UNPACKDIR') or d.getVar('WORKDIR')}/git"

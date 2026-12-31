@@ -238,6 +238,7 @@ class RetroDABRadio(Screen):
             list=[(tr("Automatisch zoeken (OpenATV scanner)"), "native"),
                   (tr("Handmatig zoeken: satelliet, frequentie en PID"), "manual"),
                   (tr("5° West – Franse en Italiaanse DAB-pakketten"), "west5"),
+                  ("KingOfSat · DAB", "kos"),
                   (tr("Taal / Language"), "language")])
 
     def scanChoice(self, choice):
@@ -246,6 +247,9 @@ class RetroDABRadio(Screen):
             return
         if choice[1]=="language":
             language_menu(self.session)
+        elif choice[1]=="kos":
+            from .kingofsat_ui import menu
+            menu(self, self.kingofsat_scan)
         elif choice[1]=="native":
             self.scanNative()
         elif choice[1] in ("manual","west5"):
@@ -263,6 +267,22 @@ class RetroDABRadio(Screen):
                 self.resetIdle()
                 from Screens.MessageBox import MessageBox
                 self.session.open(MessageBox,tr("Handmatige scanner kon niet starten: %s")%error,MessageBox.TYPE_ERROR)
+
+    def kingofsat_scan(self, row):
+        if self.session.nav.getRecordings():
+            return
+        try:
+            from .portable.radio import VanHunenPortableRadio
+            self.idle_timer.stop()
+            self.metadata_timer.stop()
+            self.scanner_open=True
+            self.session.openWithCallback(self.scanFinished, VanHunenPortableRadio,
+                                          native_manual=True, start_preset=row)
+        except Exception as error:
+            self.scanner_open=False
+            self.resetIdle()
+            from Screens.MessageBox import MessageBox
+            self.session.open(MessageBox,tr("Handmatige scanner kon niet starten: %s")%error,MessageBox.TYPE_ERROR)
 
     def scanNative(self):
         self.resetIdle()
