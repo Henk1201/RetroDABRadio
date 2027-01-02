@@ -1,4 +1,4 @@
-# van HUNEN radio cabinet, version 2.5.8
+# RetroDabSat radio cabinet
 
 The new radio cabinet image was generated for this plugin on 30 December 2026,
 using the user's supplied photograph of a tabletop radio solely as a design
@@ -9,8 +9,8 @@ The old radio_bg.png and radio_bg_alt.png artwork has been removed. The other
 two background PNGs are completely new compositions, not modified versions of
 the old assets. No Metrix/openATV radio image was used in creating them.
 
-The original generated asset is radio-cabinet.png. To reproduce the two
-Enigma2 backgrounds, run python3 design/render_background.py (requires Inkscape).
+Version 2.6.0 changes the name plaque to RetroDabSat radio. The original generated asset is radio-cabinet.png; the approved replacement plaque is retrodabsat-plaque.png. To reproduce the two
+Enigma2 backgrounds, run python3 design/render_background.py (requires Inkscape and Pillow).
 The widget geometry is in RetroDABRadio/radio_skin.py. The main source tree
 does not depend on Inkscape or any external image-generation service at runtime.
 

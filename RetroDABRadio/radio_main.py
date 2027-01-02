@@ -43,7 +43,7 @@ class RetroDABRadio(Screen):
         self.session=session
         self.old_service=session.nav.getCurrentlyPlayingServiceReference()
         self['background']=Pixmap()
-        self['header']=Label('van HUNEN DAB RADIO')
+        self['header']=Label('RetroDabSat radio')
         self['satellite']=Label(tr('Satelliet: onbekend'))
         self['frequency']=Label(tr('Frequentie onbekend'))
         self.frequency_keys={}
@@ -192,7 +192,7 @@ class RetroDABRadio(Screen):
                     from enigma import eDVBDB
                     eDVBDB.getInstance().reloadBouquets()
         except Exception as error:
-            print("[RetroDABRadio] VanHUNENdab: %s" % error)
+            print("[RetroDABRadio] RetroDabSat radio: %s" % error)
 
     def selectionSatellite(self):
         try:
@@ -214,7 +214,7 @@ class RetroDABRadio(Screen):
             return
         name, stations = self.bouquet_data[self.bouquet_index]
         self['list'].setList([(n, r, sat) for n,r,sat in stations])
-        self['header'].setText('van HUNEN DAB RADIO')
+        self['header'].setText('RetroDabSat radio')
         self['package'].setText(name)
         sats = sorted(set(item[2] for item in stations))
         self['satellite'].setText(sats[0] if len(sats)==1 else (tr('Meerdere satellieten') if sats else tr('Satelliet onbekend')))

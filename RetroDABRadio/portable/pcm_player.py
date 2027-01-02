@@ -31,7 +31,7 @@ def main():
         sink.set_property("e2-async", False)
     src.set_property("caps", Gst.Caps.from_string(
         "audio/x-raw,format=S16LE,layout=interleaved,rate=%d,channels=%d" % (rate, channels)))
-    print("van HUNEN audio: TIMED PCM APPSRC", file=sys.stderr, flush=True)
+    print("RetroDabSat audio: TIMED PCM APPSRC", file=sys.stderr, flush=True)
     bus = pipeline.get_bus()
     pipeline.set_state(Gst.State.PLAYING)
     pts = 0

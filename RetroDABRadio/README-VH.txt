@@ -1,3 +1,27 @@
+RetroDabSat radio 2.6.0-r0 — TESTVERSIE
+======================================
+- Zichtbare appnaam, titel, beide radiofoto's en naam van het eigen radiobouquet vernieuwd.
+- Interne pakketnaam, pluginmap, bestaande service-ID's en gebruikersgegevens behouden.
+  De oude providerlabels blijven herkenbaar. Opnieuw publiceren toont de nieuwe bouquetnaam.
+- Op ontvangers met een beschikbare dvbaudiosink blijft de bestaande audio-route behouden,
+  inclusief de getimede PCM-route voor OpenPLi.
+- Zonder dvbaudiosink: ExtePlayer3 met lokaal, getimed MPEG-TS en ongeveer 300 ms startbuffer.
+  DAB+ wordt waar FAAD2 en een geschikte volledige FFmpeg beschikbaar zijn als MP2 vervoerd.
+  Anders wordt de ontvangen AAC-LATM, AAC/ADTS of MP2 zonder hercodering verpakt.
+- ALSA als reserve als ExtePlayer3 niet aanwezig is en alle nodige GStreamer-onderdelen bestaan.
+  ALSA gebruikt gesynchroniseerde stereo-PCM 48 kHz en een buffer.
+- De native OpenATV DAB-weergave en ontvangst-/scanlogica zijn niet gewijzigd.
+- Indien nodig: installeer exteplayer3 uitsluitend vanuit de feed van het eigen image.
+  De alternatieve speler wordt alleen voor DAB-radio gestart, niet als standaardspeler ingesteld.
+- Audiofouten staan in /tmp/vhretrodab_gst.log (ook voor ExtePlayer3). Het geselecteerde
+  type wordt bij het starten in de pluginlog geregistreerd.
+- Hosttests: DVB-commandoregressie, detectie van alternatieven, MP2/ADTS/LATM framering,
+  MPEG-TS PTS/PCR, daadwerkelijke decodering met FFmpeg via een lokale relay. Geen fysieke
+  ontvanger getest; volume, continu geluid, tunerconflicten en de HiSilicon-compatibiliteit
+  moeten op de AB-COM PULSe 4K en PULSe 4K Mini worden bevestigd.
+- Acht bestaande talen, KingOfSat-optie, frequenties, logo-/albumfunctionaliteit behouden.
+- Oorspronkelijke PantaSat-ontvangstcode en credits behouden.
+
 van HUNEN DAB Radio 2.5.9 — TESTVERSIE
 Nieuw: KingOfSat-frequenties voor alle satellietposities, als optionele bron.
 GROEN → KingOfSat · DAB → KingOfSat inschakelen; heropen de radio.

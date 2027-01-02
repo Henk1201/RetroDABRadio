@@ -62,7 +62,7 @@ def _keys(native):
 
 def _start(name):
     return [
-        '<screen name="%s" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="#101010" title="van HUNEN DAB Radio">' % name,
+        '<screen name="%s" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="#101010" title="RetroDabSat radio">' % name,
         '<widget name="background" position="0,0" size="1920,1080" zPosition="-1" />',
     ]
 

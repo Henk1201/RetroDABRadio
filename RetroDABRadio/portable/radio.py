@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""van HUNEN DAB Radio portable screen.
+"""RetroDabSat radio portable screen.
 DVB/EDI/ETI reception and scanning engine: PantaSat, used under its open source notice.
 """
 from ..i18n import tr
@@ -67,7 +67,7 @@ class VanHunenPortableRadio(backend.PantaSatDAB):
         self['frequency']=Label('')
         if hasattr(self['list'],'onSelectionChanged'):
             self['list'].onSelectionChanged.append(self.selected_frequency)
-        self['titolo'].setText('van HUNEN DAB RADIO')
+        self['titolo'].setText('RetroDabSat radio')
         self['sottotitolo'].setText(tr('Kies een pakket'))
         self['key_red'].setText(tr('● Scherm zwart'))
         self['key_green'].setText(tr('● Zoeken'))
@@ -224,7 +224,7 @@ class VanHunenPortableRadio(backend.PantaSatDAB):
         if self.ps is not None or self.pending_scan:
             return
         self.session.openWithCallback(self.bouquet_choice,ChoiceBox,
-            title=tr('VanHUNENdab radiobouquet'),
+            title=tr('RetroDabSat radio radiobouquet'),
             list=[(tr('Zenderlijst opbouwen / bijwerken'),'export'),
                   (tr('DAB-pakketten vernieuwen'),'reload'),
                   (tr('DAB-radiobouquet verwijderen'),'remove'),
@@ -240,7 +240,7 @@ class VanHunenPortableRadio(backend.PantaSatDAB):
             self.export_bouquet()
         elif choice[1] == 'remove':
             self.session.openWithCallback(self.remove_bouquet,MessageBox,
-                tr('Alleen VanHUNENdab en de eigen subbouquets verwijderen? De scans blijven bewaard.'),
+                tr('Alleen RetroDabSat radio en de eigen subbouquets verwijderen? De scans blijven bewaard.'),
                 MessageBox.TYPE_YESNO,default=False)
         else:
             self.reload_lists()
@@ -275,7 +275,7 @@ class VanHunenPortableRadio(backend.PantaSatDAB):
             db.reloadServicelist()
             db.reloadBouquets()
             backend._zap["mtime"] = None
-            self['status'].setText(tr('%d zenders in radiobouquet VanHUNENdab') % count)
+            self['status'].setText(tr('%d zenders in radiobouquet RetroDabSat radio') % count)
         except Exception as error:
             self['status'].setText(tr('Zenderlijst niet bijgewerkt: %s') % error)
             backend.log('Bouquet: %s' % error)
@@ -405,7 +405,7 @@ class VanHunenPortableRadio(backend.PantaSatDAB):
             self._playing_logo=(fj,e,s)
             self.request_station_logo(fj,e,s)
             t=self.tp.get(fj,{}).get('transponder',{})
-            self['titolo'].setText('van HUNEN DAB RADIO')
+            self['titolo'].setText('RetroDabSat radio')
             self['satellite'].setText(sat_label(t.get('sat')))
             self['sottotitolo'].setText(e.get('label') or str(e.get('dest')))
             frequency='%s MHz %s' % (t.get('freq',''),t.get('pol',''))

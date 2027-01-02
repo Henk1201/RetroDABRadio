@@ -45,11 +45,13 @@ def cache_for(cartella):
 
 SID = 0x0DAC
 ONID_NOSTRO = "0dac"
-PROVIDER = "van HUNEN DAB"
+PROVIDER = "RetroDabSat"
+LEGACY_PROVIDER = "van HUNEN DAB"
 BOUQUET = "userbouquet.vhretrodab_dab.tv"
 POL = {"H": 0, "V": 1, "L": 2, "R": 3}
 PLS = {"ROOT": 0, "GOLD": 1, "COMBO": 2}
-PROVIDER_RADIO = "van HUNEN DAB Radio"                         # canali "una radio = una voce" (bouquet DAB+ Radio)
+LEGACY_PROVIDER_RADIO = "van HUNEN DAB Radio"
+PROVIDER_RADIO = "RetroDabSat radio"                         # canali "una radio = una voce" (bouquet DAB+ Radio)
 BOUQUET_RADIO = "userbouquet.vhretrodab_radio.tv"
 MAPPA_RADIO = "bouquet_radio.map"                         # canale -> radio, letto dal plugin allo zapping
 SID_RADIO = 0xE000                                        # primo SID dei canali radio su ogni transponder
@@ -63,7 +65,9 @@ def read_text(path, newline=None):
 
 def provider_is(line, provider):
     # lamedb4 provider line or trailing lamedb5 provider field, not a prefix.
-    return line.split(",p:", 1)[-1].split(",", 1)[0].removeprefix("p:") == provider
+    value = line.split(",p:", 1)[-1].split(",", 1)[0].removeprefix("p:")
+    aliases = {PROVIDER: LEGACY_PROVIDER, PROVIDER_RADIO: LEGACY_PROVIDER_RADIO}
+    return value == provider or value == aliases.get(provider)
 
 
 def station_key(tp, file, ensemble, station):

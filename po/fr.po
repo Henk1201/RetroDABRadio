@@ -2,7 +2,7 @@
 # Existing translations migrated from 2.5.5.
 msgid ""
 msgstr ""
-"Project-Id-Version: RetroDABRadio 2.5.9\n"
+"Project-Id-Version: RetroDabSat 2.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Henk1201/RetroDABRadio/issues\n"
 "POT-Creation-Date: 2026-12-29 12:00+0000\n"
 "PO-Revision-Date: 2026-12-29 12:00+0000\n"
@@ -31,8 +31,8 @@ msgstr "%d stations dans ce bouquet\n%d au total dans %d bouquets DAB"
 
 #: RetroDABRadio/portable/radio.py:288
 #, python-format
-msgid "%d zenders in radiobouquet VanHUNENdab"
-msgstr "%d stations dans le bouquet VanHUNENdab"
+msgid "%d zenders in radiobouquet RetroDabSat radio"
+msgstr "%d stations dans le bouquet RetroDabSat radio"
 
 #: RetroDABRadio/portable/plugin.py:978
 #, python-format
@@ -121,8 +121,8 @@ msgid "Alle vier Britse DAB-pakketten zoeken"
 msgstr "Rechercher les quatre ensembles DAB britanniques"
 
 #: RetroDABRadio/portable/radio.py:253
-msgid "Alleen VanHUNENdab en de eigen subbouquets verwijderen? De scans blijven bewaard."
-msgstr "Supprimer uniquement VanHUNENdab et ses sous-bouquets ? Les résultats restent enregistrés."
+msgid "Alleen RetroDabSat radio en de eigen subbouquets verwijderen? De scans blijven bewaard."
+msgstr "Supprimer uniquement RetroDabSat radio et ses sous-bouquets ? Les résultats restent enregistrés."
 
 #: RetroDABRadio/portable/radio.py:435
 msgid "Alles zoeken (alle ingestelde satellieten)"
@@ -627,8 +627,8 @@ msgid "Transponder niet gevonden. Kies eerst een satellietfrequentie."
 msgstr "Transpondeur introuvable. Choisir d'abord une fréquence satellite."
 
 #: RetroDABRadio/portable/radio.py:237
-msgid "VanHUNENdab radiobouquet"
-msgstr "Bouquet radio VanHUNENdab"
+msgid "RetroDabSat radio radiobouquet"
+msgstr "Bouquet radio RetroDabSat radio"
 
 #: RetroDABRadio/portable/plugin.py:1524 RetroDABRadio/portable/radio.py:424
 #, python-format
@@ -763,6 +763,11 @@ msgstr "● Liste des stations"
 #: RetroDABRadio/portable/radio.py:92 RetroDABRadio/radio_main.py:66
 msgid "● Zoeken"
 msgstr "● Recherche"
+
+
+#: RetroDABRadio/portable/audio.py
+msgid "Geen geschikte audio-uitgang gevonden. Installeer zo nodig exteplayer3 uit de eigen image-feed."
+msgstr "Aucune sortie audio adaptée trouvée. Installez exteplayer3 depuis le dépôt de votre image si nécessaire."
 
 #~ msgid "DAB+ satellietradio voor OpenATV en OpenPLi"
 #~ msgstr "Radio DAB+ par satellite pour OpenATV et OpenPLi"

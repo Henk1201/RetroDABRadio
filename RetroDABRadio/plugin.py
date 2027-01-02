@@ -35,4 +35,4 @@ def choose_language(session, **kwargs):
         show_error(session, error)
 
 def Plugins(**kwargs):
-    return [PluginDescriptor(name="van HUNEN DAB Radio", description="DAB+ satellietradio", icon="plugin.png", where=PluginDescriptor.WHERE_PLUGINMENU, fnc=main)]
+    return [PluginDescriptor(name="RetroDabSat radio", description="DAB+ satellietradio", icon="plugin.png", where=PluginDescriptor.WHERE_PLUGINMENU, fnc=main)]

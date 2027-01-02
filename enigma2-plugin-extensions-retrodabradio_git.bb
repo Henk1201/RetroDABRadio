@@ -1,4 +1,4 @@
-SUMMARY = "van HUNEN Retro DAB Radio for Enigma2"
+SUMMARY = "RetroDabSat radio for Enigma2"
 DESCRIPTION = "Satellite DAB/DAB+ radio with portable reception and native image integration."
 HOMEPAGE = "https://github.com/Henk1201/RetroDABRadio"
 # Provisional: upstream has component-specific notices, but no project-wide
@@ -10,17 +10,18 @@ inherit allarch gitpkgv
 
 SRC_URI = "git://github.com/Henk1201/RetroDABRadio.git;protocol=https;branch=main"
 SRCREV = "${AUTOREV}"
-PV = "2.5.9+git${SRCPV}"
-PKGV = "2.5.9+git${GITPKGV}"
+PV = "2.6.0+git${SRCPV}"
+PKGV = "2.6.0+git${GITPKGV}"
 
 # Newer BitBake releases unpack into UNPACKDIR, rather than WORKDIR.
 S = "${@d.getVar('UNPACKDIR') or d.getVar('WORKDIR')}/git"
 
 DEPENDS += "gettext-native"
 
-RDEPENDS:${PN} = "enigma2 python3-core python3-ctypes python3-pygobject faad2 gstreamer1.0 gstreamer1.0-plugins-base-app gstreamer1.0-plugins-base-audioconvert gstreamer1.0-plugins-base-audioresample gstreamer1.0-plugin-dvbmediasink"
-# Optional fallback, not needed for the timed PCM path.
-RRECOMMENDS:${PN} = "ffmpeg gstreamer1.0-plugins-good-wavparse"
+RDEPENDS:${PN} = "enigma2 python3-core python3-ctypes python3-pygobject faad2 gstreamer1.0 gstreamer1.0-plugins-base-app gstreamer1.0-plugins-base-audioconvert gstreamer1.0-plugins-base-audioresample"
+# Image-specific optional audio components. DVB sink is not required on
+# receivers using a compatible ExtePlayer3 or ALSA output.
+RRECOMMENDS:${PN} = "ffmpeg gstreamer1.0-plugins-good-wavparse gstreamer1.0-plugin-dvbmediasink"
 
 do_compile() {
     install -d ${B}/locale

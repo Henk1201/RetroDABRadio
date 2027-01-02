@@ -1,9 +1,10 @@
 """Compose the original van HUNEN cabinet asset into an Enigma2 background.
 
-Requires Inkscape. The cabinet picture is unmodified; only the full-screen
+Requires Inkscape and Pillow. The cabinet picture is unmodified; only the full-screen
 layout around it is drawn here. Output dimensions match radio_skin.py.
 """
 from pathlib import Path
+from PIL import Image
 import base64
 import subprocess
 import tempfile
@@ -26,3 +27,9 @@ for name, bg, panel, border, accent in (
         src=Path(td)/"background.svg"
         src.write_text(svg)
         subprocess.run(["inkscape", str(src), "--export-type=png", "--export-filename="+str(ROOT/"RetroDABRadio"/name)],check=True)
+    # Version 2.6.0: the approved replacement name plaque, same position in both skins.
+    target = ROOT / "RetroDABRadio" / name
+    with Image.open(target) as source, Image.open(ROOT / "design/retrodabsat-plaque.png") as plaque:
+        composed = source.convert("RGBA")
+        composed.paste(plaque.convert("RGBA"), (91, 390))
+    composed.save(target, optimize=True)

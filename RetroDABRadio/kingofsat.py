@@ -17,7 +17,7 @@ from . import online_lists as online
 
 URL = "https://en.kingofsat.net/dab"
 ROBOTS = "https://en.kingofsat.net/robots.txt"
-UA = "RetroDABRadio/2.5.9"
+UA = "RetroDABRadio/2.6.0"
 CACHE = os.path.join(online.DIRECTORY, "kingofsat.xml")
 SETTING = os.path.join(online.DIRECTORY, "kingofsat-enabled")
 ATTEMPT = os.path.join(online.DIRECTORY, "kingofsat-last-attempt")

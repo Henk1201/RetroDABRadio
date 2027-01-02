@@ -66,7 +66,8 @@ def pcr_bytes(value):
 
 
 class Mux:
-    def __init__(self):
+    def __init__(self, stream_type=0x11):
+        self.stream_type = stream_type
         self.cc = {}
         self.pts = 9000
         self.ticks = 1920
@@ -95,15 +96,15 @@ class Mux:
 
     def tables(self):
         pat = bytes.fromhex('00 b0 0d 00 01 c1 00 00 00 01 f0 00')
-        # PMT stream type 0x11 = AAC LATM; PCR PID = audio PID.
-        pmt = bytes.fromhex('02 b0 12 00 01 c1 00 00 e1 00 f0 00 11 e1 00 f0 00')
+        # PMT: AAC LATM (0x11), AAC ADTS (0x0f) or MPEG audio (0x03); PCR = audio PID.
+        pmt = bytes.fromhex('02 b0 12 00 01 c1 00 00 e1 00 f0 00') + bytes([self.stream_type]) + bytes.fromhex('e1 00 f0 00')
         return self.psi(0,pat)+self.psi(PMT_PID,pmt)
 
-    def frame(self, frame):
+    def frame(self, frame, ticks=None):
         result = bytearray()
         if self.number % 6 == 0:
             result.extend(self.tables())
-        self.ticks = duration(frame,self.ticks)
+        self.ticks = duration(frame,self.ticks) if ticks is None else ticks
         pes = b'\x00\x00\x01\xc0'+(len(frame)+8).to_bytes(2,'big')+b'\x80\x80\x05'+pts_bytes(self.pts)+frame
         result.extend(self.packet(AUDIO_PID,pes[:176],True,pcr=self.pts-9000))
         for i in range(176,len(pes),184):

@@ -100,4 +100,4 @@ def language_menu(session, on_selected=None):
                 session.open(MessageBox, tr("Taal opgeslagen. Open de DAB Radio opnieuw."), MessageBox.TYPE_INFO)
         except (OSError, ValueError) as error:
             session.open(MessageBox, tr("Taal niet opgeslagen: %s") % error, MessageBox.TYPE_ERROR)
-    session.openWithCallback(chosen, ChoiceBox, title="van HUNEN DAB Radio – " + tr("Taal / Language"), list=choices)
+    session.openWithCallback(chosen, ChoiceBox, title="RetroDabSat radio – " + tr("Taal / Language"), list=choices)

@@ -122,7 +122,7 @@ def native_update(data, date):
 
 def fetch_openatv(native=False):
     try:
-        req = Request(URL, headers={"User-Agent": "vanHUNEN-RetroDABRadio/2.5.9"})
+        req = Request(URL, headers={"User-Agent": "RetroDABRadio/2.6.0"})
         with urlopen(req, timeout=8) as response:
             data = response.read(LIMIT + 1)
         date, rows = parse(data)

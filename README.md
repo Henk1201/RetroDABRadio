@@ -1,8 +1,26 @@
-# van HUNEN DAB Radio · RetroDABRadio
+# RetroDabSat
 
 **Satellite DAB+ on Enigma2 — community development and testing**
 
 Welcome! This project aims to make satellite DAB/DAB+ reception accessible on Enigma2 receivers, including OpenPLi and OpenATV. Everyone can help, including listeners without programming experience.
+
+## Version 2.6.0 — audio compatibility test
+     
+- New public name: **RetroDabSat radio** (including menu, radio panel and bouquet labels).
+- Where the internal DVB audio sink is available, retain the existing OpenPLi
+  timed PCM / native OpenATV audio routes.
+- If the internal DVB sink is not available, automatically try ExtePlayer3
+  (when installed) or a compatible buffered, clocked ALSA output. No player,
+  drivers or system Python are installed or replaced by the plugin.
+- Preserve the existing package ID, plugin folder, bouquet identifiers and
+  user-data directory to permit an in-place upgrade.
+- Eight editable gettext catalogs; all existing satellite data remains.
+- Compatibility candidate for OpenPLi and OpenATV, including investigation of
+  the AB-COM PULSe 4K missing-DVB-audio error. Actual reception, clocking,
+  receiver volume and audio quality need receiver tests. VTi is not part of
+  this version.
+- Build from the Git source according to [BUILDING.md](BUILDING.md).
+  The earlier public release remains available below.
 
 ## Version 2.5.9 — KingOfSat all-position test candidate
 
@@ -121,7 +139,7 @@ Please include receiver model, Enigma2 image/version, plugin version, satellite 
 
 ## Nederlands
 
-Welkom bij het van HUNEN DAB Radio-project! We willen samen met satellietliefhebbers DAB+ via satelliet beter laten werken op Enigma2, OpenPLi en OpenATV. Versie 2.5.8 is een testversie met een eigen zwart van HUNEN-radiodesign. Versie 2.5.7 introduceerde de testversie voor OpenPLi en OpenATV met zenderlogo’s, albumhoezen en ontvangen DL+-verkeersinformatie, inclusief standaard gettext-vertalingen. De vorige publieke download is 2.5.4. De opstartfout op OpenPLi 10 is verholpen op de geteste GigaBlue Quad 4K Pro.
+Welkom bij RetroDabSat! We willen samen met satellietliefhebbers DAB+ via satelliet beter laten werken op Enigma2, OpenPLi en OpenATV. Versie 2.6.0 is de nieuwe compatibiliteitstest met een alternatieve audio-uitgang voor ontvangers zonder interne DVB-audio. Versie 2.5.8 was een testversie met een eigen zwart van HUNEN-radiodesign. Versie 2.5.7 introduceerde de testversie voor OpenPLi en OpenATV met zenderlogo’s, albumhoezen en ontvangen DL+-verkeersinformatie, inclusief standaard gettext-vertalingen. De vorige publieke download is 2.5.4. De opstartfout op OpenPLi 10 is verholpen op de geteste GigaBlue Quad 4K Pro.
 
 Iedereen mag een [melding plaatsen](https://github.com/Henk1201/RetroDABRadio/issues/new): ontvangsttests, fouten, nieuwe frequenties, vertalingen en ideeën zijn welkom. Vermeld je ontvangermodel, softwareversie en de exacte afstemgegevens. Deel geen wachtwoorden of privégegevens.
 

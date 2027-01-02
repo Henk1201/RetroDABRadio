@@ -2,7 +2,7 @@
 # Existing translations migrated from 2.5.5.
 msgid ""
 msgstr ""
-"Project-Id-Version: RetroDABRadio 2.5.9\n"
+"Project-Id-Version: RetroDabSat 2.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Henk1201/RetroDABRadio/issues\n"
 "POT-Creation-Date: 2026-12-29 12:00+0000\n"
 "PO-Revision-Date: 2026-12-29 12:00+0000\n"
@@ -31,8 +31,8 @@ msgstr "%d stacji w tym bukiecie\n%d łącznie w %d bukietach DAB"
 
 #: RetroDABRadio/portable/radio.py:288
 #, python-format
-msgid "%d zenders in radiobouquet VanHUNENdab"
-msgstr "%d stacji w bukiecie VanHUNENdab"
+msgid "%d zenders in radiobouquet RetroDabSat radio"
+msgstr "%d stacji w bukiecie RetroDabSat radio"
 
 #: RetroDABRadio/portable/plugin.py:978
 #, python-format
@@ -121,8 +121,8 @@ msgid "Alle vier Britse DAB-pakketten zoeken"
 msgstr "Skanuj wszystkie cztery brytyjskie multipleksy DAB"
 
 #: RetroDABRadio/portable/radio.py:253
-msgid "Alleen VanHUNENdab en de eigen subbouquets verwijderen? De scans blijven bewaard."
-msgstr "Usunąć tylko VanHUNENdab i jego podbukiety? Wyniki skanowania pozostaną."
+msgid "Alleen RetroDabSat radio en de eigen subbouquets verwijderen? De scans blijven bewaard."
+msgstr "Usunąć tylko RetroDabSat radio i jego podbukiety? Wyniki skanowania pozostaną."
 
 #: RetroDABRadio/portable/radio.py:435
 msgid "Alles zoeken (alle ingestelde satellieten)"
@@ -627,8 +627,8 @@ msgid "Transponder niet gevonden. Kies eerst een satellietfrequentie."
 msgstr "Nie znaleziono transpondera. Najpierw wybierz częstotliwość satelitarną."
 
 #: RetroDABRadio/portable/radio.py:237
-msgid "VanHUNENdab radiobouquet"
-msgstr "Bukiet radiowy VanHUNENdab"
+msgid "RetroDabSat radio radiobouquet"
+msgstr "Bukiet radiowy RetroDabSat radio"
 
 #: RetroDABRadio/portable/plugin.py:1524 RetroDABRadio/portable/radio.py:424
 #, python-format
@@ -763,6 +763,11 @@ msgstr "● Lista stacji"
 #: RetroDABRadio/portable/radio.py:92 RetroDABRadio/radio_main.py:66
 msgid "● Zoeken"
 msgstr "● Szukaj"
+
+
+#: RetroDABRadio/portable/audio.py
+msgid "Geen geschikte audio-uitgang gevonden. Installeer zo nodig exteplayer3 uit de eigen image-feed."
+msgstr "Nie znaleziono odpowiedniego wyjścia audio. W razie potrzeby zainstaluj exteplayer3 z repozytorium swojego obrazu."
 
 #~ msgid "DAB+ satellietradio voor OpenATV en OpenPLi"
 #~ msgstr "Radio satelitarne DAB+ dla OpenATV i OpenPLi"

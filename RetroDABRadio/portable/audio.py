@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""RetroDAB portable DVB audio — Python helpers, no ALSA dependency.
+"""RetroDabSat portable audio — original DVB route and optional compatibility outputs.
 Original extraction and station decoding: PantaSat (20261209-r2).
 """
 import ctypes
@@ -84,7 +84,34 @@ def timed_pcm_available(has):
         has(e) for e in ("appsrc", "queue", "audioconvert", "audioresample", "dvbaudiosink"))
 
 
+def external_faad_available():
+    binary, codec = ffmpeg_output()
+    return bool(binary and codec == "mp2" and faad_available() and
+                b"wav" in ffmpeg_entries(binary, "-demuxers") and
+                b"aresample" in ffmpeg_entries(binary, "-filters"))
+
+
+def alsa_available(has):
+    return bool(shutil.which("gst-launch-1.0")) and all(
+        has(e) for e in ("alsasink", "fdsrc", "queue", "audioconvert", "audioresample", "decodebin"))
+
+
+def N_(message):
+    """Mark a diagnostic for gettext without importing the GUI."""
+    return message
+
+
+NO_AUDIO = N_("Geen geschikte audio-uitgang gevonden. Installeer zo nodig exteplayer3 uit de eigen image-feed.")
+
+
 def choose_mode(has):
+    # Keep the previously tested DVB path exactly as before when the sink exists.
+    if not has("dvbaudiosink"):
+        if shutil.which("exteplayer3"):
+            return "external-faad" if external_faad_available() else "external"
+        if alsa_available(has):
+            return "alsa-faad" if faad_available() and has("wavparse") else "alsa"
+        return "missing"
     if timed_pcm_available(has):
         return 'faad'
 
@@ -108,12 +135,12 @@ def choose_mode(has):
 
 
 def make_command(parser, adts, fifo, has, mode):
-    if not has('dvbaudiosink'):
-        raise RuntimeError('Interne DVB-audio-uitgang ontbreekt')
     q = shlex.quote(fifo)
     gst = 'gst-launch-1.0 -q'
-    out = ' ! queue max-size-time=1000000000 ! dvbaudiosink sync=false'
     env = 'env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin HOME=/home/root GST_DEBUG=2 '
+    if not has("dvbaudiosink"):
+        return make_compat_command(parser, adts, fifo, has, mode)
+    out = ' ! queue max-size-time=1000000000 ! dvbaudiosink sync=false'
     if parser == 'mpegaudioparse' or adts:
         return 'exec '+env+gst+' fdsrc fd=0 ! typefind ! '+parser+out+' < '+q
     if mode == 'faad' and timed_pcm_available(has):
@@ -157,7 +184,7 @@ def make_command(parser, adts, fifo, has, mode):
             encoding = '-c:a aac -profile:a aac_low -b:a 128k -f adts'
             sink = 'aacparse ! audio/mpeg,mpegversion=4,stream-format=adts'+out
             description = 'FFmpeg AAC-LC / ADTS zonder aresample'
-        pipe = ('echo '+shlex.quote('van HUNEN audio: '+description+' ('+fmt+')')+' >&2; '+
+        pipe = ('echo '+shlex.quote('RetroDabSat audio: '+description+' ('+fmt+')')+' >&2; '+
                 prefix+shlex.quote(binary)+' -hide_banner -loglevel warning -probesize 32768 -analyzeduration 1000000 '+input_options+
                 ' -i pipe:0 -vn '+output_options+encoding+
                 ' -flush_packets 1 pipe:1'+ff_input+' | '+gst+' fdsrc fd=0 ! '+sink)
@@ -165,3 +192,42 @@ def make_command(parser, adts, fifo, has, mode):
     return ('exec '+env+gst+' '+source+
             ' ! audioconvert ! audioresample ! audio/x-raw,rate=48000,channels=2'
             ' ! avenc_mp2 bitrate=192000 ! mpegaudioparse'+out+' < '+q)
+
+
+def make_compat_command(parser, adts, fifo, has, mode):
+    """Build a bounded fallback, without replacing the receiver's media player."""
+    q = shlex.quote(fifo)
+    env = 'env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin HOME=/home/root GST_DEBUG=2 '
+    fmt = "mp2" if parser == "mpegaudioparse" else ("adts" if adts else "loas")
+    if mode in ("external", "external-faad"):
+        player = shutil.which("exteplayer3")
+        if not player:
+            raise RuntimeError(NO_AUDIO)
+        helper = os.path.join(os.path.dirname(os.path.abspath(__file__)), "external_player.py")
+        python = shutil.which("python3") or "/usr/bin/python3"
+        transcode = mode == "external-faad" and fmt == "loas"
+        command = " ".join(map(shlex.quote, [python, "-u", helper, "--format",
+                                             "mp2" if transcode else fmt, "--player", player]))
+        if transcode:
+            binary, codec = ffmpeg_output()
+            if not binary or codec != "mp2":
+                raise RuntimeError(NO_AUDIO)
+            # Decode DAB+ with existing FAAD2, then use a time-stamped MPEG audio stream.
+            pipe = (shlex.quote(binary) + " -hide_banner -loglevel warning -f wav -i pipe:0"
+                    " -vn -ac 2 -ar 48000 -c:a mp2 -b:a 192k -flush_packets 1 -f mp2 pipe:1 < " + q +
+                    " | " + command)
+            return "exec " + env + "sh -c " + shlex.quote(pipe)
+        return "exec " + env + command + " < " + q
+    if mode in ("alsa", "alsa-faad") and alsa_available(has):
+        if mode == "alsa-faad" and fmt == "loas":
+            source = "fdsrc fd=0 ! wavparse"
+        else:
+            if not has(parser):
+                raise RuntimeError(NO_AUDIO)
+            source = "fdsrc fd=0 ! " + parser + " ! decodebin"
+        # PCM is clocked and buffered; do not use sync=false on ALSA.
+        return ("exec " + env + "gst-launch-1.0 -q " + source +
+                " ! audioconvert ! audioresample ! audio/x-raw,format=S16LE,rate=48000,channels=2"
+                " ! queue max-size-time=3000000000 min-threshold-time=300000000"
+                " ! alsasink sync=true buffer-time=500000 latency-time=50000 < " + q)
+    raise RuntimeError(NO_AUDIO)

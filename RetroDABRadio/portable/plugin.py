@@ -231,7 +231,7 @@ def pulisci_processi_vecchi():
             continue
         nostro_gst = ("gst-launch-1.0" in cmd and "fdsrc" in cmd and ("dvbaudiosink" in cmd or "alsasink" in cmd)) \
             or ("ffmpeg" in cmd and "-f loas" in cmd and "pantasat" in cmd)   # lettore audio del plugin
-        if (QUI in cmd and any(n in cmd for n in nomi)) or (FIFO in cmd and nostro_gst):
+        if (QUI in cmd and (any(n in cmd for n in nomi) or "external_player.py" in cmd)) or (FIFO in cmd and nostro_gst):
             try:
                 os.kill(int(d), signal.SIGTERM)
                 fermati.append(d)
@@ -415,18 +415,22 @@ def _gst_ha(elemento):
 
 def modo_dabplus():
     from .audio import choose_mode
-    if _AUDIO["modo"] is None:
+    if _AUDIO["modo"] in (None, "missing"):
         _AUDIO["modo"] = choose_mode(_gst_ha)
+        log("RetroDabSat radio audio mode: %s" % _AUDIO["modo"])
     return _AUDIO["modo"]
 
 def comando_audio(parser, adts=False):
     from .audio import make_command
-    return make_command(parser, adts, FIFO, _gst_ha, modo_dabplus())
+    try:
+        return make_command(parser, adts, FIFO, _gst_ha, modo_dabplus())
+    except RuntimeError as error:
+        raise RuntimeError(tr(str(error))) from error
 
 
 def decoder_motore(s, ip_radio):
     # FAAD2 nel motore solo per il DAB+ quando l'immagine lo richiede (vedi modo_dabplus)
-    if s.get("kind") != "DAB" and not ip_radio and modo_dabplus() == "faad":
+    if s.get("kind") != "DAB" and not ip_radio and modo_dabplus() in ("faad", "external-faad", "alsa-faad"):
         return "faad"
     return "ffmpeg"
 

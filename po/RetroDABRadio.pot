@@ -2,7 +2,7 @@
 # Template for community translators.
 msgid ""
 msgstr ""
-"Project-Id-Version: RetroDABRadio 2.5.9\n"
+"Project-Id-Version: RetroDabSat 2.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Henk1201/RetroDABRadio/issues\n"
 "POT-Creation-Date: 2026-12-29 12:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -30,7 +30,7 @@ msgstr ""
 
 #: RetroDABRadio/portable/radio.py:288
 #, python-format
-msgid "%d zenders in radiobouquet VanHUNENdab"
+msgid "%d zenders in radiobouquet RetroDabSat radio"
 msgstr ""
 
 #: RetroDABRadio/portable/plugin.py:978
@@ -120,7 +120,7 @@ msgid "Alle vier Britse DAB-pakketten zoeken"
 msgstr ""
 
 #: RetroDABRadio/portable/radio.py:253
-msgid "Alleen VanHUNENdab en de eigen subbouquets verwijderen? De scans blijven bewaard."
+msgid "Alleen RetroDabSat radio en de eigen subbouquets verwijderen? De scans blijven bewaard."
 msgstr ""
 
 #: RetroDABRadio/portable/radio.py:435
@@ -626,7 +626,7 @@ msgid "Transponder niet gevonden. Kies eerst een satellietfrequentie."
 msgstr ""
 
 #: RetroDABRadio/portable/radio.py:237
-msgid "VanHUNENdab radiobouquet"
+msgid "RetroDabSat radio radiobouquet"
 msgstr ""
 
 #: RetroDABRadio/portable/plugin.py:1524 RetroDABRadio/portable/radio.py:424
@@ -778,4 +778,8 @@ msgstr ""
 
 #: RetroDABRadio/kingofsat_ui.py
 msgid "KingOfSat inschakelen"
+msgstr ""
+
+#: RetroDABRadio/portable/audio.py
+msgid "Geen geschikte audio-uitgang gevonden. Installeer zo nodig exteplayer3 uit de eigen image-feed."
 msgstr ""

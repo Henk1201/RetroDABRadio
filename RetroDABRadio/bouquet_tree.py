@@ -9,7 +9,7 @@ from .satellites import orbital_label
 from .online_lists import atomic
 
 FILENAME = "userbouquet.vhretrodab_dab.radio"
-TITLE = "VanHUNENdab"
+TITLE = "RetroDabSat radio"
 PREFIX = "subbouquet.vhretrodab_dab_"
 INDEX = "bouquets.radio"
 
