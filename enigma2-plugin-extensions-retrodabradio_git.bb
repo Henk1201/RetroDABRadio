@@ -1,6 +1,6 @@
 SUMMARY = "RetroDabSat radio for Enigma2"
 DESCRIPTION = "Satellite DAB/DAB+ radio with portable reception and native image integration."
-HOMEPAGE = "https://github.com/Henk1201/RetroDABRadio"
+HOMEPAGE = "https://github.com/Henk1201/RetroDabSat"
 # Provisional: upstream has component-specific notices, but no project-wide
 # SPDX licence. CLOSED is the BitBake placeholder, not a new licence grant.
 # Confirm distribution permissions before inclusion in a public distribution.
@@ -8,7 +8,7 @@ LICENSE = "CLOSED"
 
 inherit allarch gitpkgv
 
-SRC_URI = "git://github.com/Henk1201/RetroDABRadio.git;protocol=https;branch=main"
+SRC_URI = "git://github.com/Henk1201/RetroDabSat.git;protocol=https;branch=main"
 SRCREV = "${AUTOREV}"
 PV = "2.6.0+git${SRCPV}"
 PKGV = "2.6.0+git${GITPKGV}"

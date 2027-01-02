@@ -110,16 +110,16 @@ previous public release links below remain valid.
 
 ## Downloads — previous version 2.5.4 (test)
 
-- [Release and installation instructions](https://github.com/Henk1201/RetroDABRadio/releases/tag/v2.5.4-test)
-- [Universal IPK installer](https://github.com/Henk1201/RetroDABRadio/releases/download/v2.5.4-test/enigma2-plugin-extensions-retrodabradio_2.5.4-r0_all.ipk)
-- [Plugin source ZIP](https://github.com/Henk1201/RetroDABRadio/releases/download/v2.5.4-test/RetroDABRadio-2.5.4-source.zip) — includes Python files, DAB frequency lists, translations and original notices.
+- [Release and installation instructions](https://github.com/Henk1201/RetroDabSat/releases/tag/v2.5.4-test)
+- [Universal IPK installer](https://github.com/Henk1201/RetroDabSat/releases/download/v2.5.4-test/enigma2-plugin-extensions-retrodabradio_2.5.4-r0_all.ipk)
+- [Plugin source ZIP](https://github.com/Henk1201/RetroDabSat/releases/download/v2.5.4-test/RetroDABRadio-2.5.4-source.zip) — includes Python files, DAB frequency lists, translations and original notices.
 
 The updated plugin source is in [RetroDABRadio/](RetroDABRadio/) on `main`. For OpenPLi/OpenEmbedded see [the BitBake recipe](enigma2-plugin-extensions-retrodabradio_git.bb) and [build notes](BUILDING.md). The old `v2.5.4-test` tag remains unchanged; source builds should use `main` or pin a reviewed source commit.
 
 ## Help us improve
 
-- [Report a bug or share a reception test](https://github.com/Henk1201/RetroDABRadio/issues/new)
-- [View existing reports and development ideas](https://github.com/Henk1201/RetroDABRadio/issues)
+- [Report a bug or share a reception test](https://github.com/Henk1201/RetroDabSat/issues/new)
+- [View existing reports and development ideas](https://github.com/Henk1201/RetroDabSat/issues)
 - Suggest new DAB frequencies or corrections, including multistream and PLS information.
 - Help check Dutch, English, German, French, Spanish, Italian, Czech and Polish translations.
 
@@ -141,7 +141,7 @@ Please include receiver model, Enigma2 image/version, plugin version, satellite 
 
 Welkom bij RetroDabSat! We willen samen met satellietliefhebbers DAB+ via satelliet beter laten werken op Enigma2, OpenPLi en OpenATV. Versie 2.6.0 is de nieuwe compatibiliteitstest met een alternatieve audio-uitgang voor ontvangers zonder interne DVB-audio. Versie 2.5.8 was een testversie met een eigen zwart van HUNEN-radiodesign. Versie 2.5.7 introduceerde de testversie voor OpenPLi en OpenATV met zenderlogo’s, albumhoezen en ontvangen DL+-verkeersinformatie, inclusief standaard gettext-vertalingen. De vorige publieke download is 2.5.4. De opstartfout op OpenPLi 10 is verholpen op de geteste GigaBlue Quad 4K Pro.
 
-Iedereen mag een [melding plaatsen](https://github.com/Henk1201/RetroDABRadio/issues/new): ontvangsttests, fouten, nieuwe frequenties, vertalingen en ideeën zijn welkom. Vermeld je ontvangermodel, softwareversie en de exacte afstemgegevens. Deel geen wachtwoorden of privégegevens.
+Iedereen mag een [melding plaatsen](https://github.com/Henk1201/RetroDabSat/issues/new): ontvangsttests, fouten, nieuwe frequenties, vertalingen en ideeën zijn welkom. Vermeld je ontvangermodel, softwareversie en de exacte afstemgegevens. Deel geen wachtwoorden of privégegevens.
 
 ## Credits
 
